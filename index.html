@@ -3,13 +3,16 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e9efff">
 <title>Personal Planner</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;
+ margin:0;
+ min-height:100vh;
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
  color:#26334e;
  background:
@@ -18,70 +21,296 @@ body{
  linear-gradient(145deg,#edf4ff,#e8e4fa 55%,#dce9f8);
  background-attachment:fixed;
 }
-.app{max-width:1100px;margin:auto;padding:28px 22px 110px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
-.logo{font-size:21px;font-weight:750;letter-spacing:-.7px}
-.date{font-size:13px;color:#77839d;margin-top:5px}
+
+.app{
+ max-width:1100px;
+ margin:auto;
+ padding:28px 22px 115px;
+}
+
+header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:30px;
+}
+
+.logo{
+ font-size:21px;
+ font-weight:750;
+ letter-spacing:-.7px;
+}
+
+.date{
+ font-size:13px;
+ color:#77839d;
+ margin-top:5px;
+}
+
 .glass{
- background:rgba(255,255,255,.52);
- border:1px solid rgba(255,255,255,.75);
+ background:rgba(255,255,255,.55);
+ border:1px solid rgba(255,255,255,.8);
  box-shadow:0 12px 35px rgba(75,91,145,.09);
  backdrop-filter:blur(22px);
  -webkit-backdrop-filter:blur(22px);
- border-radius:25px;padding:22px;
+ border-radius:25px;
+ padding:22px;
 }
-h1{font-size:32px;letter-spacing:-1.3px;margin:0 0 8px}
-h2{font-size:19px;margin:0 0 18px}
-p{color:#77839d;line-height:1.5}
+
+h1{
+ font-size:32px;
+ letter-spacing:-1.3px;
+ margin:0 0 8px;
+}
+
+h2{
+ font-size:19px;
+ margin:0 0 15px;
+}
+
+p{
+ color:#77839d;
+ line-height:1.5;
+}
+
 .hero{margin-bottom:20px}
+
 .hero p{margin:0}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.stat{min-height:150px}
-.icon{font-size:27px;margin-bottom:13px}
-.stat strong{font-size:29px;display:block;margin:7px 0}
-.stat small{color:#7d89a2}
-.progress{height:9px;border-radius:20px;background:#dce3f2;overflow:hidden;margin-top:14px}
-.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#6e9bea,#a38ce9);transition:width .3s}
-.section{margin-top:22px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.section{margin-top:20px}
+
+.sport-tile{
+ display:block;
+ width:100%;
+ text-align:left;
+ color:inherit;
+ cursor:pointer;
+ font:inherit;
+ transition:transform .2s,background .2s;
+}
+
+.sport-tile:active{transform:scale(.985)}
+
+.tile-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+}
+
+.tile-left{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
+.tile-icon{
+ width:54px;
+ height:54px;
+ border-radius:18px;
+ display:grid;
+ place-items:center;
+ font-size:27px;
+ background:rgba(112,146,224,.15);
+}
+
+.tile-subtitle{
+ font-size:13px;
+ color:#8290a9;
+ margin-top:5px;
+}
+
+.tile-arrow{
+ font-size:27px;
+ color:#8290a9;
+}
+
+.tile-divider{
+ height:1px;
+ background:rgba(110,125,160,.17);
+ margin:19px 0;
+}
+
+.tile-stats{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ color:#77839d;
+ font-size:13px;
+}
+
+.progress{
+ height:8px;
+ border-radius:20px;
+ background:#dce3f2;
+ overflow:hidden;
+ margin-top:13px;
+}
+
+.fill{
+ height:100%;
+ border-radius:20px;
+ background:linear-gradient(90deg,#6e9bea,#a38ce9);
+ transition:width .3s;
+}
+
+.stat-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;
+}
+
+.stat{
+ min-height:145px;
+}
+
+.stat-icon{
+ font-size:27px;
+ margin-bottom:13px;
+}
+
+.stat strong{
+ font-size:29px;
+ display:block;
+ margin:7px 0;
+}
+
+.stat small{
+ color:#7d89a2;
+}
+
+.row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+}
+
 button{
- border:0;border-radius:15px;padding:12px 17px;
- font-size:14px;font-weight:650;cursor:pointer;
- color:white;background:linear-gradient(135deg,#648fe0,#927bd7);
+ border:0;
+ border-radius:15px;
+ padding:12px 17px;
+ font-size:14px;
+ font-weight:650;
+ cursor:pointer;
+ color:white;
+ background:linear-gradient(135deg,#648fe0,#927bd7);
 }
-button.secondary{color:#536b9a;background:rgba(255,255,255,.75)}
-.workout{padding:14px 0;border-bottom:1px solid rgba(110,125,160,.14)}
-.workout:last-child{border:0}
-.workout small{display:block;color:#8290a9;margin-top:5px}
-nav{
- position:fixed;bottom:15px;left:50%;transform:translateX(-50%);
- display:flex;gap:5px;padding:8px;
- border:1px solid white;border-radius:23px;
- background:rgba(255,255,255,.78);
- backdrop-filter:blur(25px);box-shadow:0 8px 30px #65769a25;
- z-index:5;max-width:95%;
+
+button.secondary{
+ color:#536b9a;
+ background:rgba(255,255,255,.8);
 }
-nav button{background:transparent;color:#73809c;padding:11px 14px}
-nav button.active{background:#e5eaff;color:#526fc1}
+
 .panel{display:none}
 .panel.active{display:block}
-.empty{padding:18px 0;color:#8490a6;font-size:14px}
-#addForm{display:none;margin-top:18px;padding-top:18px;border-top:1px solid #dce2ef}
-select,input{width:100%;padding:13px;border:1px solid #dce2ef;border-radius:13px;background:#ffffffc9;font:inherit;color:#34415d;margin:7px 0 14px}
-label{font-size:13px;color:#65728c}
+
+.workout{
+ padding:15px 0;
+ border-bottom:1px solid rgba(110,125,160,.14);
+}
+
+.workout:last-child{border:0}
+
+.workout small{
+ display:block;
+ color:#8290a9;
+ margin-top:5px;
+}
+
+.empty{
+ padding:18px 0;
+ color:#8490a6;
+ font-size:14px;
+}
+
+#addForm{
+ display:none;
+ margin-top:18px;
+ padding-top:18px;
+ border-top:1px solid #dce2ef;
+}
+
+select,input{
+ width:100%;
+ padding:13px;
+ border:1px solid #dce2ef;
+ border-radius:13px;
+ background:#ffffffc9;
+ font:inherit;
+ color:#34415d;
+ margin:7px 0 14px;
+}
+
+label{
+ font-size:13px;
+ color:#65728c;
+}
+
+.form-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+}
+
+nav{
+ position:fixed;
+ bottom:15px;
+ left:50%;
+ transform:translateX(-50%);
+ display:flex;
+ gap:5px;
+ padding:8px;
+ border:1px solid white;
+ border-radius:23px;
+ background:rgba(255,255,255,.82);
+ backdrop-filter:blur(25px);
+ -webkit-backdrop-filter:blur(25px);
+ box-shadow:0 8px 30px #65769a25;
+ z-index:5;
+ max-width:calc(100% - 20px);
+}
+
+nav button{
+ background:transparent;
+ color:#73809c;
+ padding:11px 14px;
+ white-space:nowrap;
+}
+
+nav button.active{
+ background:#e5eaff;
+ color:#526fc1;
+}
+
+.notice{
+ padding:13px;
+ border-radius:15px;
+ background:rgba(255,255,255,.45);
+ color:#73809c;
+ font-size:13px;
+ margin-top:15px;
+}
+
 @media(max-width:600px){
  .app{padding:23px 15px 110px}
- .grid{gap:11px}
- .glass{padding:17px;border-radius:21px}
+ .glass{padding:18px;border-radius:21px}
  h1{font-size:29px}
- .stat{min-height:140px}
- nav{width:calc(100% - 18px);justify-content:space-around}
+ .stat{min-height:135px}
+ nav{
+  width:calc(100% - 18px);
+  justify-content:space-around;
+  overflow-x:auto;
+ }
  nav button{padding:10px 8px;font-size:12px}
 }
+
 </style>
 </head>
+
 <body>
+
 <div class="app">
+
 <header>
  <div>
   <div class="logo">✦ Personal Planner</div>
@@ -90,163 +319,351 @@ label{font-size:13px;color:#65728c}
  <div style="font-size:25px">☀️</div>
 </header>
 
+<!-- DASHBOARD -->
+
 <section class="panel active" id="dashboard">
+
  <div class="glass hero">
   <h1>Twój dzień.</h1>
   <p>Małe kroki. Wielkie postępy.</p>
  </div>
- <div class="grid">
-  <div class="glass stat">
-   <div class="icon">🏋️</div>
-   <small>Treningi siłowe</small>
-   <strong id="dashStrength">0 / 2</strong>
-   <div class="progress"><div class="fill" id="dashStrengthBar"></div></div>
+
+ <!-- JEDNA KAFELKA SPORT -->
+
+ <button class="glass sport-tile"
+ onclick="showPanel('sport',document.getElementById('sportNav'))">
+
+  <div class="tile-top">
+   <div class="tile-left">
+    <div class="tile-icon">🏋️</div>
+    <div>
+     <h2 style="margin:0">Sport</h2>
+     <div class="tile-subtitle">Twoje treningi i postępy</div>
+    </div>
+   </div>
+   <div class="tile-arrow">›</div>
   </div>
-  <div class="glass stat">
-   <div class="icon">💜</div>
-   <small>Cardio</small>
-   <strong id="dashCardio">0 / 1</strong>
-   <div class="progress"><div class="fill" id="dashCardioBar"></div></div>
+
+  <div class="tile-divider"></div>
+
+  <div class="tile-stats">
+   <span id="tileStrength">Siłowe: 0 / 2</span>
+   <span id="tileCardio">Cardio: 0 / 1</span>
   </div>
- </div>
- <div class="glass section">
-  <h2>Twój tydzień</h2>
-  <div id="weekSummary"></div>
- </div>
+
+  <div class="progress">
+   <div class="fill" id="tileProgress" style="width:0%"></div>
+  </div>
+
+  <div class="tile-subtitle" style="margin-top:12px">
+   Otwórz moduł Sport →
+  </div>
+
+ </button>
+
 </section>
 
+<!-- SPORT -->
+
 <section class="panel" id="sport">
+
  <div class="glass">
+
   <h1>Sport</h1>
-  <p>Dbaj o regularność. Reszta przyjdzie z czasem.</p>
-  <div class="grid">
+  <p>Regularność jest ważniejsza niż perfekcja.</p>
+
+  <div class="stat-grid">
+
    <div class="glass stat">
-    <div class="icon">🏋️</div>
-    <small>Siłowe</small>
+    <div class="stat-icon">🏋️</div>
+    <small>Treningi siłowe</small>
     <strong id="strengthCount">0 / 2</strong>
-    <div class="progress"><div class="fill" id="strengthBar"></div></div>
+    <div class="progress">
+     <div class="fill" id="strengthBar"></div>
+    </div>
    </div>
+
    <div class="glass stat">
-    <div class="icon">🏃</div>
+    <div class="stat-icon">💜</div>
     <small>Cardio</small>
     <strong id="cardioCount">0 / 1</strong>
-    <div class="progress"><div class="fill" id="cardioBar"></div></div>
+    <div class="progress">
+     <div class="fill" id="cardioBar"></div>
+    </div>
+   </div>
+
+  </div>
+
+  <div class="glass section">
+   <h2>Twój tygodniowy cel</h2>
+   <div id="weekSummary"></div>
+   <div class="notice">
+    Tydzień liczony jest od poniedziałku do niedzieli.
    </div>
   </div>
+
   <div class="row section">
    <h2>Historia treningów</h2>
    <button onclick="toggleForm()">+ Dodaj</button>
   </div>
+
   <div id="addForm">
+
    <label>Rodzaj treningu</label>
+
    <select id="type">
     <option value="strength">Trening siłowy</option>
     <option value="running">Bieganie</option>
     <option value="elliptical">Orbitrek</option>
    </select>
-   <label>Data</label>
+
+   <label>Data treningu</label>
    <input type="date" id="workoutDate">
-   <button onclick="addWorkout()">Zapisz trening</button>
-   <button class="secondary" onclick="toggleForm()">Anuluj</button>
+
+   <div class="form-actions">
+    <button onclick="addWorkout()">Zapisz trening</button>
+    <button class="secondary" onclick="toggleForm()">Anuluj</button>
+   </div>
+
   </div>
+
   <div id="history"></div>
+
+ </div>
+
+</section>
+
+<!-- POZOSTAŁE MODUŁY -->
+
+<section class="panel" id="calendar">
+ <div class="glass">
+  <h1>Kalendarz</h1>
+  <p>W przyszłości połączymy go z Google Calendar.</p>
  </div>
 </section>
 
-<section class="panel" id="calendar">
- <div class="glass"><h1>Kalendarz</h1><p>Wkrótce połączymy go z Google Calendar.</p></div>
-</section>
 <section class="panel" id="checklists">
- <div class="glass"><h1>Checklisty</h1><p>Twoje zadania i codzienne nawyki.</p></div>
+ <div class="glass">
+  <h1>Checklisty</h1>
+  <p>Twoje zadania i codzienne nawyki.</p>
+ </div>
 </section>
+
 <section class="panel" id="notes">
- <div class="glass"><h1>Notatki</h1><p>Pomysły i ważne zapiski.</p></div>
+ <div class="glass">
+  <h1>Notatki</h1>
+  <p>Pomysły i ważne zapiski.</p>
+ </div>
 </section>
+
 <section class="panel" id="stats">
- <div class="glass"><h1>Statystyki</h1><p>Twoje postępy w jednym miejscu.</p></div>
+ <div class="glass">
+  <h1>Statystyki</h1>
+  <p>Twoje postępy w jednym miejscu.</p>
+ </div>
 </section>
+
 </div>
+
+<!-- NAWIGACJA -->
 
 <nav>
  <button class="active" onclick="showPanel('dashboard',this)">⌂ Start</button>
  <button onclick="showPanel('calendar',this)">▦ Kalendarz</button>
- <button onclick="showPanel('sport',this)">♡ Sport</button>
+ <button id="sportNav" onclick="showPanel('sport',this)">♡ Sport</button>
  <button onclick="showPanel('checklists',this)">☑ Zadania</button>
  <button onclick="showPanel('notes',this)">✎ Notatki</button>
  <button onclick="showPanel('stats',this)">◷ Statystyki</button>
 </nav>
 
 <script>
+
 const KEY='personalPlannerWorkouts';
-let workouts=JSON.parse(localStorage.getItem(KEY)||'[]');
+
+let workouts=[];
+
+try{
+ workouts=JSON.parse(localStorage.getItem(KEY)||'[]');
+ if(!Array.isArray(workouts))workouts=[];
+}catch(e){
+ workouts=[];
+}
 
 const today=new Date();
+
+function localDate(d){
+ const y=d.getFullYear();
+ const m=String(d.getMonth()+1).padStart(2,'0');
+ const day=String(d.getDate()).padStart(2,'0');
+ return `${y}-${m}-${day}`;
+}
+
 document.getElementById('today').textContent=
- today.toLocaleDateString('pl-PL',{weekday:'long',day:'numeric',month:'long'});
+ today.toLocaleDateString('pl-PL',{
+  weekday:'long',
+  day:'numeric',
+  month:'long'
+ });
 
-document.getElementById('workoutDate').value=
- today.toISOString().slice(0,10);
+document.getElementById('workoutDate').value=localDate(today);
 
-function monday(d){
- const x=new Date(d+'T12:00:00');
- x.setDate(x.getDate()-(x.getDay()+6)%7);
- return x.toISOString().slice(0,10);
+function monday(dateString){
+ const d=new Date(dateString+'T12:00:00');
+ d.setDate(d.getDate()-(d.getDay()+6)%7);
+ return localDate(d);
 }
+
 function currentWeek(){
- const start=monday(today.toISOString().slice(0,10));
- const end=new Date(start+'T12:00:00');
- end.setDate(end.getDate()+7);
- return workouts.filter(w=>w.date>=start&&w.date<end.toISOString().slice(0,10));
+ const start=monday(localDate(today));
+ const endDate=new Date(start+'T12:00:00');
+ endDate.setDate(endDate.getDate()+7);
+ const end=localDate(endDate);
+
+ return workouts.filter(w=>w.date>=start&&w.date<end);
 }
+
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(workouts));
+}
+
 function render(){
+
  const week=currentWeek();
+
  const strength=week.filter(w=>w.type==='strength').length;
- const cardio=week.filter(w=>w.type!=='strength').length;
- const set=(id,n,max)=>{
-  document.getElementById(id).textContent=n+' / '+max;
-  document.getElementById(id.replace('Count','Bar').replace('dashStrength','dashStrengthBar').replace('dashCardio','dashCardioBar').replace('strengthCount','strengthBar').replace('cardioCount','cardioBar')).style.width=Math.min(n/max*100,100)+'%';
- };
- document.getElementById('strengthCount').textContent=strength+' / 2';
- document.getElementById('cardioCount').textContent=cardio+' / 1';
- document.getElementById('strengthBar').style.width=Math.min(strength/2*100,100)+'%';
- document.getElementById('cardioBar').style.width=Math.min(cardio*100,100)+'%';
- document.getElementById('dashStrength').textContent=strength+' / 2';
- document.getElementById('dashCardio').textContent=cardio+' / 1';
- document.getElementById('dashStrengthBar').style.width=Math.min(strength/2*100,100)+'%';
- document.getElementById('dashCardioBar').style.width=Math.min(cardio*100,100)+'%';
+ const cardio=week.filter(w=>w.type==='running'||w.type==='elliptical').length;
+
+ const total=strength+cardio;
+
+ // Sport screen
+
+ document.getElementById('strengthCount').textContent=
+  Math.min(strength,2)+' / 2';
+
+ document.getElementById('cardioCount').textContent=
+  Math.min(cardio,1)+' / 1';
+
+ document.getElementById('strengthBar').style.width=
+  Math.min(strength/2*100,100)+'%';
+
+ document.getElementById('cardioBar').style.width=
+  Math.min(cardio*100,100)+'%';
+
+ // Dashboard tile
+
+ document.getElementById('tileStrength').textContent=
+  'Siłowe: '+Math.min(strength,2)+' / 2';
+
+ document.getElementById('tileCardio').textContent=
+  'Cardio: '+Math.min(cardio,1)+' / 1';
+
+ document.getElementById('tileProgress').style.width=
+  Math.min((Math.min(strength,2)+Math.min(cardio,1))/3*100,100)+'%';
+
  document.getElementById('weekSummary').textContent=
-  'Wykonano '+(strength+cardio)+' z 3 treningów w tym tygodniu.';
- const names={strength:'Trening siłowy',running:'Bieganie',elliptical:'Orbitrek'};
- const sorted=[...workouts].sort((a,b)=>b.date.localeCompare(a.date));
- document.getElementById('history').innerHTML=sorted.length?sorted.map(w=>
-  `<div class="workout"><div class="row"><strong>${names[w.type]}</strong><button class="secondary" onclick="removeWorkout('${w.id}')">Usuń</button></div><small>${new Date(w.date+'T12:00:00').toLocaleDateString('pl-PL')}</small></div>`
- ).join(''):'<div class="empty">Nie ma jeszcze zapisanych treningów.</div>';
+  'Wykonano '+total+' z 3 treningów w tym tygodniu.';
+
+ // History
+
+ const names={
+  strength:'Trening siłowy',
+  running:'Bieganie',
+  elliptical:'Orbitrek'
+ };
+
+ const sorted=[...workouts].sort((a,b)=>
+  b.date.localeCompare(a.date)
+ );
+
+ const history=document.getElementById('history');
+
+ if(!sorted.length){
+  history.innerHTML=
+   '<div class="empty">Nie ma jeszcze zapisanych treningów.</div>';
+ }else{
+  history.innerHTML='';
+
+  sorted.forEach(w=>{
+   const item=document.createElement('div');
+   item.className='workout';
+
+   const row=document.createElement('div');
+   row.className='row';
+
+   const title=document.createElement('strong');
+   title.textContent=names[w.type]||'Trening';
+
+   const del=document.createElement('button');
+   del.className='secondary';
+   del.textContent='Usuń';
+   del.addEventListener('click',()=>removeWorkout(w.id));
+
+   row.append(title,del);
+
+   const date=document.createElement('small');
+   date.textContent=new Date(w.date+'T12:00:00').toLocaleDateString('pl-PL');
+
+   item.append(row,date);
+   history.append(item);
+  });
+ }
 }
+
 function toggleForm(){
- const f=document.getElementById('addForm');
- f.style.display=f.style.display==='block'?'none':'block';
+ const form=document.getElementById('addForm');
+ form.style.display=form.style.display==='block'?'none':'block';
 }
+
 function addWorkout(){
+
  const type=document.getElementById('type').value;
  const date=document.getElementById('workoutDate').value;
- if(!date)return;
- workouts.push({id:crypto.randomUUID(),type,date});
- localStorage.setItem(KEY,JSON.stringify(workouts));
+
+ if(!date){
+  alert('Wybierz datę treningu.');
+  return;
+ }
+
+ workouts.push({
+  id:crypto.randomUUID(),
+  type,
+  date
+ });
+
+ save();
  render();
+
  document.getElementById('addForm').style.display='none';
 }
+
 function removeWorkout(id){
+
+ if(!confirm('Czy na pewno usunąć ten trening?'))return;
+
  workouts=workouts.filter(w=>w.id!==id);
- localStorage.setItem(KEY,JSON.stringify(workouts));
+
+ save();
  render();
 }
+
 function showPanel(id,button){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+
+ document.querySelectorAll('.panel').forEach(p=>
+  p.classList.remove('active')
+ );
+
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- button.classList.add('active');
+
+ document.querySelectorAll('nav button').forEach(b=>
+  b.classList.remove('active')
+ );
+
+ if(button)button.classList.add('active');
 }
+
 render();
+
 </script>
+
 </body>
 </html>
