@@ -9,16 +9,13 @@
 
 <style>
 :root {
-  --glass: rgba(255,255,255,.23);
-  --glass-border: rgba(255,255,255,.43);
-  --text: #fff;
-  --muted: rgba(255,255,255,.76);
-  --accent: #dce9c9;
-  --shadow: 0 8px 30px rgba(0,0,0,.15);
+  --glass:rgba(255,255,255,.23);
+  --glass-border:rgba(255,255,255,.43);
+  --text:#fff;
+  --muted:rgba(255,255,255,.76);
+  --shadow:0 8px 30px rgba(0,0,0,.15);
 }
-
-* { box-sizing:border-box; }
-
+* {box-sizing:border-box}
 body {
   margin:0;
   min-height:100vh;
@@ -29,54 +26,31 @@ body {
     url("food-background.png") center center / cover fixed;
   padding-bottom:110px;
 }
-
-button,input,select { font:inherit; }
-button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+button,input {font:inherit}
+button {cursor:pointer;-webkit-tap-highlight-color:transparent}
 
 header {
   max-width:1050px;
   margin:auto;
   padding:28px 20px 10px;
 }
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:13px;
-}
-
+.brand {display:flex;align-items:center;gap:13px}
 .brand-icon {
-  width:53px;
-  height:53px;
-  border-radius:17px;
-  display:grid;
-  place-items:center;
+  width:53px;height:53px;border-radius:17px;
+  display:grid;place-items:center;
   background:rgba(255,255,255,.20);
   border:1px solid var(--glass-border);
   backdrop-filter:blur(20px);
   -webkit-backdrop-filter:blur(20px);
   font-size:27px;
 }
-
 .brand-name {
-  font-size:27px;
-  font-weight:700;
-  letter-spacing:-1px;
+  font-size:27px;font-weight:700;letter-spacing:-1px;
   text-shadow:0 2px 12px #0005;
 }
+.brand-sub {font-size:12px;margin-top:4px;color:var(--muted)}
 
-.brand-sub {
-  font-size:12px;
-  margin-top:4px;
-  color:var(--muted);
-  letter-spacing:.4px;
-}
-
-main {
-  max-width:1050px;
-  padding:12px 16px 30px;
-  margin:auto;
-}
+main {max-width:1050px;padding:12px 16px 30px;margin:auto}
 
 .glass {
   background:var(--glass);
@@ -87,265 +61,118 @@ main {
 }
 
 .week-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  margin:20px 0;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:20px 0;
 }
-
-.week-title {
-  font-size:27px;
-  font-weight:650;
-  letter-spacing:-.7px;
-}
-
-.week-sub {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
+.week-title {font-size:27px;font-weight:650;letter-spacing:-.7px}
+.week-sub {font-size:12px;color:var(--muted);margin-top:5px}
 .current-btn {
-  border:0;
-  background:none;
-  color:#e7edda;
-  font-size:12px;
-  padding:8px 0 0;
+  border:0;background:none;color:#e7edda;
+  font-size:12px;padding:8px 0 0;
 }
-
-.week-controls {
-  display:flex;
-  align-items:center;
-  gap:7px;
-}
-
-.glass-btn {
-  height:43px;
-  min-width:43px;
-  border:1px solid var(--glass-border);
-  border-radius:14px;
-  background:rgba(255,255,255,.20);
-  color:white;
-  backdrop-filter:blur(15px);
-  -webkit-backdrop-filter:blur(15px);
-  font-size:21px;
-}
-
-.week-picker-btn {
-  height:43px;
-  padding:0 13px;
-  border:1px solid var(--glass-border);
-  border-radius:14px;
-  background:rgba(255,255,255,.20);
-  color:white;
-  font-size:12px;
-  backdrop-filter:blur(15px);
+.week-controls {display:flex;align-items:center;gap:7px}
+.glass-btn,.week-picker-btn {
+  height:43px;border:1px solid var(--glass-border);
+  border-radius:14px;background:rgba(255,255,255,.20);
+  color:white;backdrop-filter:blur(15px);
   -webkit-backdrop-filter:blur(15px);
 }
+.glass-btn {min-width:43px;font-size:21px}
+.week-picker-btn {padding:0 13px;font-size:12px}
 
-.days {
-  display:flex;
-  flex-direction:column;
-  gap:12px;
-}
-
+.days {display:flex;flex-direction:column;gap:12px}
 .day-card {
-  border-radius:21px;
-  padding:14px 15px;
+  border-radius:21px;padding:14px 15px;
   display:grid;
   grid-template-columns:125px minmax(0,1fr) 42px;
-  align-items:center;
-  gap:12px;
-  min-height:100px;
+  align-items:center;gap:12px;min-height:100px;
 }
-
 .day-card.today {
   background:rgba(255,255,255,.34);
   border:1.5px solid rgba(255,255,255,.8);
 }
-
-.day-info {
-  min-width:0;
-}
-
-.day-name {
-  font-size:15px;
-  font-weight:700;
-}
-
-.day-date {
-  font-size:12px;
-  color:var(--muted);
-  margin-top:5px;
-}
-
+.day-info {min-width:0}
+.day-name {font-size:15px;font-weight:700}
+.day-date {font-size:12px;color:var(--muted);margin-top:5px}
 .today-label {
-  display:inline-block;
-  background:#e2edcf;
-  color:#506640;
-  border-radius:20px;
-  padding:4px 8px;
-  font-size:9px;
-  margin-top:7px;
+  display:inline-block;background:#e2edcf;color:#506640;
+  border-radius:20px;padding:4px 8px;font-size:9px;margin-top:7px;
 }
 
 .meal-list {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px;
-  min-width:0;
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:8px;min-width:0;
 }
-
 .meal-chip {
-  display:flex;
-  align-items:center;
-  gap:7px;
+  display:flex;align-items:center;gap:7px;
   max-width:100%;
   border:1px solid rgba(255,255,255,.58);
-  border-radius:13px;
-  padding:10px 11px;
+  border-radius:13px;padding:10px 11px;
   color:#30342c;
   box-shadow:inset 0 1px 2px #ffffff80,0 3px 8px #0002;
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
-  font-size:12px;
-  font-weight:600;
+  font-size:12px;font-weight:600;
 }
-
-.meal-chip span {
-  overflow-wrap:anywhere;
+.meal-chip-content {
+  display:flex;flex-direction:column;gap:4px;min-width:0;
 }
-
+.meal-chip-content small {
+  font-size:9px;font-weight:800;letter-spacing:.45px;
+}
+.meal-chip-content span {
+  font-size:12px;font-weight:600;overflow-wrap:anywhere;
+}
 .meal-chip button {
-  border:0;
-  background:transparent;
-  color:#30342c;
-  opacity:.65;
-  font-size:17px;
-  padding:0;
-  line-height:1;
+  border:0;background:transparent;color:#30342c;
+  opacity:.65;font-size:17px;padding:0;line-height:1;
 }
-
-.empty-day {
-  font-size:12px;
-  color:rgba(255,255,255,.76);
-}
-
+.empty-day {font-size:12px;color:rgba(255,255,255,.76)}
 .add-meal {
-  height:41px;
-  width:41px;
-  border:1px solid var(--glass-border);
-  border-radius:50%;
-  color:white;
-  background:rgba(255,255,255,.22);
-  font-size:23px;
-  display:grid;
-  place-items:center;
+  height:41px;width:41px;border:1px solid var(--glass-border);
+  border-radius:50%;color:white;background:rgba(255,255,255,.22);
+  font-size:23px;display:grid;place-items:center;
 }
 
 .page-heading {
-  font-size:29px;
-  font-weight:700;
-  letter-spacing:-.8px;
-  margin:15px 0 5px;
-  text-shadow:0 2px 10px #0005;
+  font-size:29px;font-weight:700;letter-spacing:-.8px;
+  margin:15px 0 5px;text-shadow:0 2px 10px #0005;
 }
-
 .page-description {
-  font-size:13px;
-  line-height:1.5;
-  color:var(--muted);
-  margin-bottom:22px;
+  font-size:13px;line-height:1.5;
+  color:var(--muted);margin-bottom:22px;
 }
-
 .primary-btn {
   border:1px solid rgba(255,255,255,.4);
-  border-radius:14px;
-  padding:13px 18px;
+  border-radius:14px;padding:13px 18px;
   color:#263322;
   background:linear-gradient(135deg,#e4edcf,#b9d1a3);
-  font-size:13px;
-  font-weight:650;
+  font-size:13px;font-weight:650;
   box-shadow:0 4px 14px #0002;
 }
-
-.database-list {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  margin-top:18px;
-}
-
+.database-list {display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .database-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  border-radius:17px;
-  padding:14px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;border-radius:17px;padding:14px;
 }
-
-.dish-info {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  min-width:0;
-}
-
-.color-dot {
-  width:14px;
-  height:14px;
-  border-radius:5px;
-  flex-shrink:0;
-}
-
-.dish-name {
-  font-size:14px;
-  font-weight:600;
-  overflow-wrap:anywhere;
-}
-
-.dish-color-name {
-  font-size:10px;
-  color:var(--muted);
-  margin-top:4px;
-}
-
-.item-actions {
-  display:flex;
-  gap:6px;
-  flex-shrink:0;
-}
-
+.dish-info {display:flex;align-items:center;gap:11px;min-width:0}
+.color-dot {width:14px;height:14px;border-radius:5px;flex-shrink:0}
+.dish-name {font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.dish-color-name {font-size:10px;color:var(--muted);margin-top:4px}
+.item-actions {display:flex;gap:6px;flex-shrink:0}
 .item-actions button {
   border:1px solid rgba(255,255,255,.35);
   background:rgba(255,255,255,.19);
-  color:white;
-  border-radius:10px;
-  padding:8px 10px;
-  font-size:11px;
+  color:white;border-radius:10px;padding:8px 10px;font-size:11px;
 }
-
 .empty-database {
-  padding:35px 20px;
-  text-align:center;
-  border-radius:18px;
-  color:white;
-  font-size:13px;
-  line-height:1.7;
+  padding:35px 20px;text-align:center;border-radius:18px;
+  color:white;font-size:13px;line-height:1.7;
 }
 
 nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:10;
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
+  position:fixed;bottom:0;left:0;right:0;z-index:10;
+  display:flex;justify-content:space-around;align-items:center;
   padding:10px 5px calc(10px + env(safe-area-inset-bottom));
   background:rgba(255,255,255,.20);
   border-top:1px solid rgba(255,255,255,.4);
@@ -353,219 +180,105 @@ nav {
   -webkit-backdrop-filter:blur(30px) saturate(170%);
   box-shadow:0 -5px 25px #0002;
 }
-
 .nav-item {
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  min-width:65px;
-  padding:9px 13px;
-  border:1px solid transparent;
-  border-radius:16px;
-  background:transparent;
-  color:rgba(255,255,255,.75);
-  font-size:10px;
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:5px;min-width:65px;
+  padding:9px 13px;border:1px solid transparent;
+  border-radius:16px;background:transparent;
+  color:rgba(255,255,255,.75);font-size:10px;
 }
-
 .nav-item.active {
   background:rgba(255,255,255,.25);
-  border-color:rgba(255,255,255,.35);
-  color:white;
+  border-color:rgba(255,255,255,.35);color:white;
 }
-
-.nav-icon { font-size:22px; }
+.nav-icon {font-size:22px}
 
 .modal-backdrop {
-  position:fixed;
-  inset:0;
-  z-index:30;
-  display:none;
-  align-items:flex-end;
-  justify-content:center;
+  position:fixed;inset:0;z-index:30;
+  display:none;align-items:flex-end;justify-content:center;
   padding:12px;
   padding-bottom:calc(12px + env(safe-area-inset-bottom));
   background:rgba(15,20,15,.48);
   backdrop-filter:blur(9px);
   -webkit-backdrop-filter:blur(9px);
 }
-
-.modal-backdrop.show { display:flex; }
-
+.modal-backdrop.show {display:flex}
 .modal {
-  width:100%;
-  max-width:470px;
-  max-height:85vh;
-  overflow-y:auto;
-  padding:23px;
-  border-radius:25px;
-  background:rgba(250,250,247,.96);
-  color:#34372f;
+  width:100%;max-width:470px;max-height:85vh;
+  overflow-y:auto;padding:23px;border-radius:25px;
+  background:rgba(250,250,247,.96);color:#34372f;
   box-shadow:0 15px 50px #0004;
 }
-
 .modal-top {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:19px;
+  display:flex;justify-content:space-between;
+  align-items:center;margin-bottom:19px;
 }
-
-.modal h2 {
-  font-size:21px;
-  font-weight:700;
-  margin:0;
-}
-
+.modal h2 {font-size:21px;font-weight:700;margin:0}
 .close-btn {
-  width:34px;
-  height:34px;
-  border:0;
-  border-radius:50%;
-  background:#ecebe5;
-  color:#45473e;
-  font-size:20px;
+  width:34px;height:34px;border:0;border-radius:50%;
+  background:#ecebe5;color:#45473e;font-size:20px;
 }
-
-.field-label {
-  display:block;
-  font-size:12px;
-  color:#77796e;
-  margin:16px 0 7px;
+.field-label {display:block;font-size:12px;color:#77796e;margin:16px 0 7px}
+.text-field {
+  width:100%;border:1px solid #deded5;
+  border-radius:12px;padding:13px;background:white;
+  color:#333;outline:none;
 }
-
-.text-field,.select-field {
-  width:100%;
-  border:1px solid #deded5;
-  border-radius:12px;
-  padding:13px;
-  background:white;
-  color:#333;
-  outline:none;
-}
-
-.text-field:focus { border-color:#92aa7a; }
-
-.color-options {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-}
-
+.text-field:focus {border-color:#92aa7a}
+.color-options {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .color-option {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  padding:11px 5px;
-  border:1px solid #e4e2da;
-  border-radius:11px;
-  background:white;
-  color:#444;
-  font-size:11px;
+  display:flex;align-items:center;justify-content:center;
+  gap:6px;padding:11px 5px;border:1px solid #e4e2da;
+  border-radius:11px;background:white;color:#444;font-size:11px;
 }
-
-.color-option.selected {
-  border:2px solid #81966d;
-  background:#f0f4e9;
-}
-
-.modal-actions {
-  display:flex;
-  gap:9px;
-  margin-top:22px;
-}
-
-.modal-actions button { flex:1; }
-
+.color-option.selected {border:2px solid #81966d;background:#f0f4e9}
+.modal-actions {display:flex;gap:9px;margin-top:22px}
+.modal-actions button {flex:1}
 .secondary-btn {
-  border:1px solid #e2e0d7;
-  background:#f1f0e9;
-  color:#55584e;
-  border-radius:12px;
-  padding:12px;
+  border:1px solid #e2e0d7;background:#f1f0e9;
+  color:#55584e;border-radius:12px;padding:12px;
 }
-
 .base-choice {
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:15px;
-  margin-bottom:9px;
-  border:1px solid #e4e2da;
-  border-radius:13px;
-  background:white;
-  text-align:left;
-  color:#34372f;
+  width:100%;display:flex;align-items:center;
+  justify-content:space-between;padding:15px;margin-bottom:9px;
+  border:1px solid #e4e2da;border-radius:13px;
+  background:white;text-align:left;color:#34372f;
 }
-
-.base-choice strong { font-size:14px; }
-.base-choice small {
-  display:block;
-  color:#999;
-  margin-top:4px;
-  font-size:11px;
-}
-
-.pick-list {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-}
-
+.base-choice strong {font-size:14px}
+.base-choice small {display:block;color:#999;margin-top:4px;font-size:11px}
+.pick-list {display:flex;flex-direction:column;gap:8px}
 .pick-option {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  padding:13px;
-  border:1px solid #e5e3dc;
-  border-radius:12px;
-  background:white;
-  color:#34372f;
+  display:flex;align-items:center;gap:10px;padding:13px;
+  border:1px solid #e5e3dc;border-radius:12px;
+  background:white;color:#34372f;
 }
-
-.pick-option.selected {
-  border:2px solid #81966d;
-  background:#f1f5ec;
-}
-
-.pick-option input { accent-color:#81966d; }
-
-.pick-summary {
-  font-size:12px;
-  color:#888;
-  margin-top:12px;
-}
+.pick-option.selected {border:2px solid #81966d;background:#f1f5ec}
+.pick-option input {accent-color:#81966d}
+.pick-summary {font-size:12px;color:#888;margin-top:12px}
 
 @media(max-width:600px) {
-  .week-header { align-items:flex-start; }
-  .week-title { font-size:24px; }
-  .week-controls { gap:5px; }
-  .glass-btn { min-width:36px;width:36px;height:40px; }
-  .week-picker-btn { padding:0 9px;font-size:11px; }
+  .week-header {align-items:flex-start}
+  .week-title {font-size:24px}
+  .week-controls {gap:5px}
+  .glass-btn {min-width:36px;width:36px;height:40px}
+  .week-picker-btn {padding:0 9px;font-size:11px}
   .day-card {
     grid-template-columns:75px minmax(0,1fr) 36px;
-    gap:7px;
-    padding:12px 10px;
-    min-height:85px;
+    gap:7px;padding:12px 10px;min-height:85px;
   }
-  .day-name { font-size:13px; }
-  .day-date { font-size:11px; }
-  .meal-list { gap:6px; }
-  .meal-chip { font-size:11px;padding:8px; }
-  .add-meal { width:35px;height:35px;font-size:20px; }
-  .brand-name { font-size:24px; }
-  .nav-item { min-width:58px;padding:8px 9px; }
+  .day-name {font-size:13px}
+  .day-date {font-size:11px}
+  .meal-list {gap:6px}
+  .meal-chip {padding:8px}
+  .meal-chip-content small {font-size:8px}
+  .meal-chip-content span {font-size:11px}
+  .add-meal {width:35px;height:35px;font-size:20px}
+  .brand-name {font-size:24px}
+  .nav-item {min-width:58px;padding:8px 9px}
 }
-
 @media(min-width:700px) {
-  .days { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .day-card {
-    grid-template-columns:100px minmax(0,1fr) 40px;
-    min-height:130px;
-  }
+  .days {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .day-card {grid-template-columns:100px minmax(0,1fr) 40px;min-height:130px}
 }
 </style>
 </head>
@@ -608,12 +321,10 @@ nav {
 </div>
 
 <script>
-/* ==================================
-   KONFIGURACJA APLIKACJI
-================================== */
+/* KOLORY POSIŁKÓW */
 
 const COLORS = {
-  red:    {name:"Czerwony",hex:"#f3d4cf"},
+  red:    {name:"Czerwony",hex:"#EF9999"},
   green:  {name:"Zielony",hex:"#dce9d5"},
   yellow: {name:"Żółty",hex:"#f5e8b9"},
   blue:   {name:"Niebieski",hex:"#d5e5f1"},
@@ -627,39 +338,34 @@ const BASES = {
   dinner:"Kolacje"
 };
 
+const MEAL_TYPES = {
+  breakfast:{label:"☀ ŚNIADANIE",color:"#76602D"},
+  lunch:{label:"🍲 OBIAD",color:"#49613E"},
+  dinner:{label:"☾ KOLACJA",color:"#69537A"}
+};
+
 const DAYS = [
-  "Sobota",
-  "Niedziela",
-  "Poniedziałek",
-  "Wtorek",
-  "Środa",
-  "Czwartek",
-  "Piątek"
+  "Sobota","Niedziela","Poniedziałek","Wtorek",
+  "Środa","Czwartek","Piątek"
 ];
 
 const STORAGE_KEY = "nasze-menu-v2";
 
-let data = loadData();
-let page = "home";
-let selectedWeek = null;
-let modalState = {};
+let data=loadData();
+let page="home";
+let selectedWeek=null;
+let modalState={};
 
-/* ==================================
-   ZAPISYWANIE DANYCH
-================================== */
+/* ZAPIS I ODCZYT DANYCH */
 
 function loadData() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if(saved && saved.bases && saved.weeks) return saved;
+    const saved=JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved&&saved.bases&&saved.weeks) return saved;
   } catch(e) {}
 
   return {
-    bases:{
-      lunch:[],
-      breakfast:[],
-      dinner:[]
-    },
+    bases:{lunch:[],breakfast:[],dinner:[]},
     weeks:{}
   };
 }
@@ -670,17 +376,11 @@ function saveData() {
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g,c=>({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
   }[c]));
 }
 
-/* ==================================
-   DATY I TYGODNIE
-================================== */
+/* DATY I TYGODNIE */
 
 function pad(n) {
   return String(n).padStart(2,"0");
@@ -703,22 +403,17 @@ function addDays(d,n) {
 
 function getAutomaticWeek() {
   const now=new Date();
-  const day=now.getDay();
-
-  // Sobota jest początkiem tygodnia.
-  const back=(day-6+7)%7;
+  const back=(now.getDay()-6+7)%7;
   let start=addDays(now,-back);
 
-  // W piątek o 13:00 przechodzimy na kolejny tydzień.
-  if(day===5 && now.getHours()>=13) {
+  if(now.getDay()===5&&now.getHours()>=13) {
     start=addDays(start,7);
   }
-
   return start;
 }
 
 function getWeek() {
-  return selectedWeek ? new Date(selectedWeek) : getAutomaticWeek();
+  return selectedWeek?new Date(selectedWeek):getAutomaticWeek();
 }
 
 function weekKey(start) {
@@ -727,11 +422,7 @@ function weekKey(start) {
 
 function getWeekMeals(start) {
   const key=weekKey(start);
-
-  if(!data.weeks[key]) {
-    data.weeks[key]={};
-  }
-
+  if(!data.weeks[key]) data.weeks[key]={};
   return data.weeks[key];
 }
 
@@ -744,32 +435,22 @@ function formatMonth(d) {
 }
 
 function formatWeekNumber(date) {
-  const d=new Date(Date.UTC(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate()
-  ));
+  const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()));
   const day=d.getUTCDay()||7;
   d.setUTCDate(d.getUTCDate()+4-day);
-
   const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
   return Math.ceil((((d-yearStart)/86400000)+1)/7);
 }
 
-/* ==================================
-   RENDEROWANIE
-================================== */
+/* GŁÓWNE RENDEROWANIE */
 
 function render() {
   document.querySelectorAll(".nav-item").forEach(btn=>{
     btn.classList.toggle("active",btn.dataset.page===page);
   });
 
-  if(page==="home") {
-    renderHome();
-  } else {
-    renderDatabase(page);
-  }
+  if(page==="home") renderHome();
+  else renderDatabase(page);
 }
 
 function renderHome() {
@@ -778,7 +459,6 @@ function renderHome() {
   const end=addDays(start,6);
   const meals=getWeekMeals(start);
   const today=new Date();
-  const isCurrent=weekKey(start)===weekKey(getAutomaticWeek());
 
   let html=`
     <div class="week-header">
@@ -792,7 +472,6 @@ function renderHome() {
           ↗ Aktualny tydzień
         </button>
       </div>
-
       <div class="week-controls">
         <button class="glass-btn" onclick="moveWeek(-1)">‹</button>
         <button class="week-picker-btn" onclick="openWeekPicker()">
@@ -801,7 +480,6 @@ function renderHome() {
         <button class="glass-btn" onclick="moveWeek(1)">›</button>
       </div>
     </div>
-
     <div class="days">`;
 
   DAYS.forEach((name,i)=>{
@@ -817,7 +495,6 @@ function renderHome() {
           <div class="day-date">${formatDate(date)} ${formatMonth(date)}</div>
           ${isToday?'<span class="today-label">Dzisiaj</span>':""}
         </div>
-
         <div class="meal-list">`;
 
     if(entries.length) {
@@ -826,10 +503,14 @@ function renderHome() {
         if(!dish) return;
 
         const color=COLORS[dish.color]?.hex||"#eee";
+        const type=MEAL_TYPES[entry.base];
 
         html+=`
           <div class="meal-chip" style="background:${color}dd">
-            <span>${escapeHTML(dish.name)}</span>
+            <div class="meal-chip-content">
+              <small style="color:${type.color}">${type.label}</small>
+              <span>${escapeHTML(dish.name)}</span>
+            </div>
             <button title="Usuń z jadłospisu"
               onclick="removeMeal('${key}',${index})">×</button>
           </div>`;
@@ -840,7 +521,6 @@ function renderHome() {
 
     html+=`
         </div>
-
         <button class="add-meal"
           onclick="openAddMeal('${key}')"
           aria-label="Dodaj posiłek">+</button>
@@ -851,9 +531,7 @@ function renderHome() {
   app.innerHTML=html;
 }
 
-/* ==================================
-   NAWIGACJA TYGODNI
-================================== */
+/* NAWIGACJA TYGODNI */
 
 function moveWeek(amount) {
   selectedWeek=addDays(getWeek(),amount*7);
@@ -873,16 +551,12 @@ function openWeekPicker() {
       <h2>Wybierz tydzień</h2>
       <button class="close-btn" onclick="closeModal()">×</button>
     </div>
-
     <label class="field-label">Wybierz dowolny dzień z tygodnia</label>
     <input class="text-field" type="date"
       id="weekDate" value="${dateKey(current)}">
-
     <div class="modal-actions">
       <button class="secondary-btn" onclick="closeModal()">Anuluj</button>
-      <button class="primary-btn" onclick="selectPickedWeek()">
-        Pokaż tydzień
-      </button>
+      <button class="primary-btn" onclick="selectPickedWeek()">Pokaż tydzień</button>
     </div>
   `);
 }
@@ -893,16 +567,13 @@ function selectPickedWeek() {
 
   const date=parseDate(value);
   const back=(date.getDay()-6+7)%7;
-
   selectedWeek=addDays(date,-back);
 
   closeModal();
   render();
 }
 
-/* ==================================
-   BAZY POSIŁKÓW
-================================== */
+/* BAZY DAŃ */
 
 function findDish(base,id) {
   return data.bases[base]?.find(d=>d.id===id);
@@ -914,16 +585,13 @@ function renderDatabase(base) {
 
   let html=`
     <div class="page-heading">Baza ${BASES[base].toLowerCase()}</div>
-
     <div class="page-description">
       Twoja kolekcja dań. Dodawaj nowe propozycje,
       wybieraj kolory i zarządzaj swoją bazą.
     </div>
-
     <button class="primary-btn" onclick="openDishForm('${base}')">
       ＋ Dodaj nowe danie
     </button>
-
     <div class="database-list">`;
 
   if(!dishes.length) {
@@ -940,22 +608,15 @@ function renderDatabase(base) {
       html+=`
         <div class="database-item glass">
           <div class="dish-info">
-            <span class="color-dot"
-              style="background:${c.hex}"></span>
-
+            <span class="color-dot" style="background:${c.hex}"></span>
             <div>
               <div class="dish-name">${escapeHTML(dish.name)}</div>
               <div class="dish-color-name">${c.name}</div>
             </div>
           </div>
-
           <div class="item-actions">
-            <button onclick="openDishForm('${base}','${dish.id}')">
-              Edytuj
-            </button>
-            <button onclick="deleteDish('${base}','${dish.id}')">
-              Usuń
-            </button>
+            <button onclick="openDishForm('${base}','${dish.id}')">Edytuj</button>
+            <button onclick="deleteDish('${base}','${dish.id}')">Usuń</button>
           </div>
         </div>`;
     });
@@ -965,9 +626,7 @@ function renderDatabase(base) {
   app.innerHTML=html;
 }
 
-/* ==================================
-   OKNA MODALNE
-================================== */
+/* MODALE */
 
 function openModal(content) {
   document.getElementById("modal").innerHTML=content;
@@ -983,9 +642,7 @@ document.getElementById("modalBackdrop").addEventListener("click",e=>{
   if(e.target.id==="modalBackdrop") closeModal();
 });
 
-/* ==================================
-   DODAWANIE I EDYCJA DANIA
-================================== */
+/* DODAWANIE I EDYCJA DANIA */
 
 function openDishForm(base,id=null) {
   const existing=id?findDish(base,id):null;
@@ -998,13 +655,10 @@ function openDishForm(base,id=null) {
       <h2>${existing?"Edytuj danie":"Nowe danie"}</h2>
       <button class="close-btn" onclick="closeModal()">×</button>
     </div>
-
     <label class="field-label">Nazwa dania</label>
     <input class="text-field" id="dishName"
       placeholder="Np. Spaghetti bolognese"
-      value="${escapeHTML(existing?.name||"")}"
-      maxlength="100">
-
+      value="${escapeHTML(existing?.name||"")}" maxlength="100">
     <label class="field-label">Wybierz kolor</label>
     <div class="color-options">`;
 
@@ -1012,8 +666,7 @@ function openDishForm(base,id=null) {
     html+=`
       <button type="button"
         class="color-option ${color===key?"selected":""}"
-        data-color="${key}"
-        onclick="selectColor('${key}')">
+        data-color="${key}" onclick="selectColor('${key}')">
         <span class="color-dot" style="background:${c.hex}"></span>
         ${c.name}
       </button>`;
@@ -1021,7 +674,6 @@ function openDishForm(base,id=null) {
 
   html+=`
     </div>
-
     <div class="modal-actions">
       <button class="secondary-btn" onclick="closeModal()">Anuluj</button>
       <button class="primary-btn" onclick="saveDish()">Zapisz danie</button>
@@ -1032,7 +684,6 @@ function openDishForm(base,id=null) {
 
 function selectColor(color) {
   modalState.color=color;
-
   document.querySelectorAll(".color-option").forEach(btn=>{
     btn.classList.toggle("selected",btn.dataset.color===color);
   });
@@ -1051,7 +702,6 @@ function saveDish() {
   if(id) {
     const dish=findDish(base,id);
     if(!dish) return;
-
     dish.name=name;
     dish.color=color;
   } else {
@@ -1071,9 +721,7 @@ function deleteDish(base,id) {
   const dish=findDish(base,id);
   if(!dish) return;
 
-  if(!confirm(
-    `Czy usunąć "${dish.name}" z bazy i wszystkich jadłospisów?`
-  )) return;
+  if(!confirm(`Czy usunąć "${dish.name}" z bazy i wszystkich jadłospisów?`)) return;
 
   data.bases[base]=data.bases[base].filter(d=>d.id!==id);
 
@@ -1089,9 +737,7 @@ function deleteDish(base,id) {
   render();
 }
 
-/* ==================================
-   DODAWANIE POSIŁKÓW DO TYGODNIA
-================================== */
+/* PRZYPISYWANIE POSIŁKÓW */
 
 function openAddMeal(dayKey) {
   modalState={dayKey,base:null,selected:[]};
@@ -1101,7 +747,6 @@ function openAddMeal(dayKey) {
       <h2>Dodaj posiłek</h2>
       <button class="close-btn" onclick="closeModal()">×</button>
     </div>
-
     <p style="font-size:13px;color:#888;margin-bottom:17px">
       Wybierz bazę, z której chcesz dodać danie.
     </p>`;
@@ -1131,11 +776,9 @@ function chooseBase(base) {
       <h2>${BASES[base]}</h2>
       <button class="close-btn" onclick="closeModal()">×</button>
     </div>
-
     <p style="font-size:12px;color:#888">
       Zaznacz jedno lub kilka dań.
     </p>
-
     <div class="pick-list">`;
 
   if(!dishes.length) {
@@ -1150,35 +793,20 @@ function chooseBase(base) {
         <label class="pick-option" id="pick-${d.id}">
           <input type="checkbox" value="${d.id}"
             onchange="toggleDish('${d.id}',this.checked)">
-
-          <span class="color-dot"
-            style="background:${COLORS[d.color].hex}"></span>
-
-          <span style="font-size:13px">
-            ${escapeHTML(d.name)}
-          </span>
+          <span class="color-dot" style="background:${COLORS[d.color].hex}"></span>
+          <span style="font-size:13px">${escapeHTML(d.name)}</span>
         </label>`;
     });
   }
 
   html+=`
     </div>
-
-    <div class="pick-summary" id="pickSummary">
-      Wybrano: 0
-    </div>
-
+    <div class="pick-summary" id="pickSummary">Wybrano: 0</div>
     <div class="modal-actions">
       <button class="secondary-btn"
-        onclick="openAddMeal('${modalState.dayKey}')">
-        Wróć
-      </button>
-
-      <button class="primary-btn"
-        onclick="confirmMeals()"
-        ${dishes.length?"":"disabled"}>
-        Dodaj wybrane
-      </button>
+        onclick="openAddMeal('${modalState.dayKey}')">Wróć</button>
+      <button class="primary-btn" onclick="confirmMeals()"
+        ${dishes.length?"":"disabled"}>Dodaj wybrane</button>
     </div>`;
 
   openModal(html);
@@ -1189,11 +817,9 @@ function toggleDish(id,checked) {
     if(!modalState.selected.includes(id)) {
       modalState.selected.push(id);
     }
-
     document.getElementById("pick-"+id).classList.add("selected");
   } else {
     modalState.selected=modalState.selected.filter(x=>x!==id);
-
     document.getElementById("pick-"+id).classList.remove("selected");
   }
 
@@ -1217,9 +843,7 @@ function confirmMeals() {
       e=>e.id===id&&e.base===base
     );
 
-    if(!alreadyAdded) {
-      week[dayKey].push({base,id});
-    }
+    if(!alreadyAdded) week[dayKey].push({base,id});
   });
 
   saveData();
@@ -1229,22 +853,14 @@ function confirmMeals() {
 
 function removeMeal(dayKey,index) {
   const week=getWeekMeals(getWeek());
-
   if(!week[dayKey]) return;
 
   week[dayKey].splice(index,1);
-
   saveData();
   render();
 }
 
-/* ==================================
-   AUTOMATYCZNA ZMIANA TYGODNIA
-================================== */
-
-// Automatyczny tydzień jest obliczany z aktualnej daty.
-// Po piątku 13:00 pokazujemy następny tydzień.
-// Ręcznie wybrany tydzień pozostaje wybrany.
+/* AUTOMATYCZNA ZMIANA TYGODNIA */
 
 let lastAutomaticWeek=weekKey(getAutomaticWeek());
 
@@ -1254,7 +870,7 @@ function checkAutomaticWeek() {
   if(current!==lastAutomaticWeek) {
     lastAutomaticWeek=current;
 
-    if(selectedWeek===null && page==="home") {
+    if(selectedWeek===null&&page==="home") {
       renderHome();
     }
   }
@@ -1269,9 +885,7 @@ document.addEventListener("visibilitychange",()=>{
   }
 });
 
-/* ==================================
-   NAWIGACJA DOLNA
-================================== */
+/* DOLNA NAWIGACJA */
 
 document.querySelectorAll(".nav-item").forEach(btn=>{
   btn.addEventListener("click",()=>{
@@ -1280,9 +894,7 @@ document.querySelectorAll(".nav-item").forEach(btn=>{
   });
 });
 
-/* ==================================
-   START APLIKACJI
-================================== */
+/* START */
 
 render();
 
