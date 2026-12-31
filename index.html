@@ -3,365 +3,568 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#dce8f8">
-<title>Personal Planner</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#292b22">
+<title>Nasze menu – Planer jadłospisu</title>
 
 <style>
 :root {
-  --glass: rgba(255,255,255,.48);
-  --glass-strong: rgba(255,255,255,.68);
-  --border: rgba(255,255,255,.65);
-  --text: #26334e;
-  --muted: #65728b;
-  --blue: #638ee8;
-  --shadow: 0 12px 40px rgba(48,70,110,.12);
+  --glass: rgba(255,255,255,.23);
+  --glass-border: rgba(255,255,255,.43);
+  --text: #fff;
+  --muted: rgba(255,255,255,.76);
+  --accent: #dce9c9;
+  --shadow: 0 8px 30px rgba(0,0,0,.15);
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: var(--text);
-  background-color: #e9efff;
-  background-size: cover;
-  background-position: center center;
-  background-attachment: fixed;
-  transition: background-image .5s ease;
+  margin:0;
+  min-height:100vh;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;
+  color:var(--text);
+  background:
+    linear-gradient(rgba(20,25,18,.30),rgba(20,25,18,.42)),
+    url("food-background.png") center center / cover fixed;
+  padding-bottom:110px;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: rgba(239,244,255,.38);
-  pointer-events: none;
+button,input,select { font:inherit; }
+button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+
+header {
+  max-width:1050px;
+  margin:auto;
+  padding:28px 20px 10px;
 }
 
-button, input, textarea, select {
-  font: inherit;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
-button {
-  cursor: pointer;
+.brand-icon {
+  width:53px;
+  height:53px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.20);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  font-size:27px;
 }
 
-.app {
-  width: min(100%, 1050px);
-  margin: auto;
-  padding: 28px 20px 110px;
+.brand-name {
+  font-size:27px;
+  font-weight:700;
+  letter-spacing:-1px;
+  text-shadow:0 2px 12px #0005;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+.brand-sub {
+  font-size:12px;
+  margin-top:4px;
+  color:var(--muted);
+  letter-spacing:.4px;
 }
 
-.greeting {
-  font-size: 14px;
-  color: var(--muted);
-}
-
-h1 {
-  font-size: 30px;
-  margin: 5px 0;
-  letter-spacing: -1px;
-}
-
-.date {
-  color: var(--muted);
-  font-size: 14px;
+main {
+  max-width:1050px;
+  padding:12px 16px 30px;
+  margin:auto;
 }
 
 .glass {
-  background: var(--glass);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-radius: 27px;
-  box-shadow: var(--shadow);
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(24px) saturate(155%);
+  -webkit-backdrop-filter:blur(24px) saturate(155%);
+  box-shadow:var(--shadow),inset 0 1px 1px rgba(255,255,255,.3);
 }
 
-.section-title {
-  font-size: 21px;
-  margin: 28px 0 15px;
-  letter-spacing: -.5px;
+.week-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:20px 0;
 }
 
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+.week-title {
+  font-size:27px;
+  font-weight:650;
+  letter-spacing:-.7px;
 }
 
-.tile {
-  min-height: 150px;
-  padding: 20px;
-  text-align: left;
-  color: var(--text);
-  border: 1px solid var(--border);
-  background: var(--glass);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border-radius: 25px;
-  box-shadow: var(--shadow);
-  transition: transform .2s, background .2s;
+.week-sub {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
-.tile:active {
-  transform: scale(.97);
+.current-btn {
+  border:0;
+  background:none;
+  color:#e7edda;
+  font-size:12px;
+  padding:8px 0 0;
 }
 
-.tile-icon {
-  font-size: 29px;
-  margin-bottom: 16px;
+.week-controls {
+  display:flex;
+  align-items:center;
+  gap:7px;
 }
 
-.tile-title {
-  font-weight: 650;
-  font-size: 17px;
+.glass-btn {
+  height:43px;
+  min-width:43px;
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+  background:rgba(255,255,255,.20);
+  color:white;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  font-size:21px;
 }
 
-.tile-subtitle {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 6px;
-  line-height: 1.5;
+.week-picker-btn {
+  height:43px;
+  padding:0 13px;
+  border:1px solid var(--glass-border);
+  border-radius:14px;
+  background:rgba(255,255,255,.20);
+  color:white;
+  font-size:12px;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
 }
 
-.tile-wide {
-  grid-column: span 2;
-  min-height: 125px;
+.days {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
 
-.panel {
-  padding: 23px;
-  margin-bottom: 16px;
+.day-card {
+  border-radius:21px;
+  padding:14px 15px;
+  display:grid;
+  grid-template-columns:125px minmax(0,1fr) 42px;
+  align-items:center;
+  gap:12px;
+  min-height:100px;
 }
 
-.hidden {
-  display: none !important;
+.day-card.today {
+  background:rgba(255,255,255,.34);
+  border:1.5px solid rgba(255,255,255,.8);
 }
 
-.back {
-  border: none;
-  background: rgba(255,255,255,.55);
-  color: var(--text);
-  padding: 10px 15px;
-  border-radius: 14px;
-  margin-bottom: 18px;
+.day-info {
+  min-width:0;
 }
 
-h2 {
-  font-size: 25px;
-  margin: 5px 0 8px;
+.day-name {
+  font-size:15px;
+  font-weight:700;
 }
 
-.description {
-  color: var(--muted);
-  font-size: 14px;
-  margin-bottom: 22px;
+.day-date {
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px;
 }
 
-.progress-row {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  margin: 18px 0 9px;
+.today-label {
+  display:inline-block;
+  background:#e2edcf;
+  color:#506640;
+  border-radius:20px;
+  padding:4px 8px;
+  font-size:9px;
+  margin-top:7px;
 }
 
-.progress {
-  height: 11px;
-  background: rgba(255,255,255,.55);
-  border-radius: 20px;
-  overflow: hidden;
+.meal-list {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  min-width:0;
 }
 
-.progress-fill {
-  height: 100%;
-  width: 0;
-  background: linear-gradient(90deg,#78a6f5,#8b8ce9);
-  border-radius: 20px;
-  transition: width .3s;
+.meal-chip {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  max-width:100%;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:13px;
+  padding:10px 11px;
+  color:#30342c;
+  box-shadow:inset 0 1px 2px #ffffff80,0 3px 8px #0002;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  font-size:12px;
+  font-weight:600;
 }
 
-.progress-fill.cardio {
-  background: linear-gradient(90deg,#65c9ae,#80bce9);
+.meal-chip span {
+  overflow-wrap:anywhere;
 }
 
-.primary {
-  border: none;
-  background: linear-gradient(135deg,#729bed,#8a91e9);
-  color: white;
-  padding: 13px 20px;
-  border-radius: 15px;
-  font-weight: 600;
-  width: 100%;
-  margin-top: 15px;
-  box-shadow: 0 6px 16px rgba(90,120,210,.2);
+.meal-chip button {
+  border:0;
+  background:transparent;
+  color:#30342c;
+  opacity:.65;
+  font-size:17px;
+  padding:0;
+  line-height:1;
 }
 
-.secondary {
-  border: 1px solid rgba(255,255,255,.7);
-  background: rgba(255,255,255,.55);
-  color: var(--text);
-  padding: 11px 15px;
-  border-radius: 13px;
+.empty-day {
+  font-size:12px;
+  color:rgba(255,255,255,.76);
 }
 
-select, input, textarea {
-  width: 100%;
-  padding: 13px 14px;
-  border-radius: 14px;
-  border: 1px solid rgba(255,255,255,.8);
-  background: rgba(255,255,255,.65);
-  color: var(--text);
-  outline: none;
-  margin-top: 8px;
+.add-meal {
+  height:41px;
+  width:41px;
+  border:1px solid var(--glass-border);
+  border-radius:50%;
+  color:white;
+  background:rgba(255,255,255,.22);
+  font-size:23px;
+  display:grid;
+  place-items:center;
 }
 
-textarea {
-  min-height: 130px;
-  resize: vertical;
+.page-heading {
+  font-size:29px;
+  font-weight:700;
+  letter-spacing:-.8px;
+  margin:15px 0 5px;
+  text-shadow:0 2px 10px #0005;
 }
 
-.field {
-  margin: 15px 0;
-  font-size: 13px;
-  font-weight: 600;
+.page-description {
+  font-size:13px;
+  line-height:1.5;
+  color:var(--muted);
+  margin-bottom:22px;
 }
 
-.workout {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px;
-  border-radius: 17px;
-  background: rgba(255,255,255,.42);
-  margin-top: 10px;
-  gap: 10px;
+.primary-btn {
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:14px;
+  padding:13px 18px;
+  color:#263322;
+  background:linear-gradient(135deg,#e4edcf,#b9d1a3);
+  font-size:13px;
+  font-weight:650;
+  box-shadow:0 4px 14px #0002;
 }
 
-.workout small {
-  display: block;
-  color: var(--muted);
-  margin-top: 4px;
+.database-list {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top:18px;
 }
 
-.delete {
-  border: none;
-  background: rgba(255,100,100,.12);
-  color: #b94f58;
-  border-radius: 10px;
-  padding: 8px 11px;
+.database-item {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  border-radius:17px;
+  padding:14px;
 }
 
-.bottom-nav {
-  position: fixed;
-  z-index: 10;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 24px), 650px);
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 5px;
-  border: 1px solid rgba(255,255,255,.7);
-  background: rgba(245,248,255,.72);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border-radius: 24px;
-  box-shadow: 0 8px 35px rgba(40,55,90,.16);
+.dish-info {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+
+.color-dot {
+  width:14px;
+  height:14px;
+  border-radius:5px;
+  flex-shrink:0;
+}
+
+.dish-name {
+  font-size:14px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+.dish-color-name {
+  font-size:10px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.item-actions {
+  display:flex;
+  gap:6px;
+  flex-shrink:0;
+}
+
+.item-actions button {
+  border:1px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.19);
+  color:white;
+  border-radius:10px;
+  padding:8px 10px;
+  font-size:11px;
+}
+
+.empty-database {
+  padding:35px 20px;
+  text-align:center;
+  border-radius:18px;
+  color:white;
+  font-size:13px;
+  line-height:1.7;
+}
+
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:10;
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:10px 5px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(255,255,255,.20);
+  border-top:1px solid rgba(255,255,255,.4);
+  backdrop-filter:blur(30px) saturate(170%);
+  -webkit-backdrop-filter:blur(30px) saturate(170%);
+  box-shadow:0 -5px 25px #0002;
 }
 
 .nav-item {
-  border: none;
-  background: transparent;
-  color: #78849b;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 10px;
-  padding: 5px 9px;
-}
-
-.nav-item span {
-  font-size: 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  min-width:65px;
+  padding:9px 13px;
+  border:1px solid transparent;
+  border-radius:16px;
+  background:transparent;
+  color:rgba(255,255,255,.75);
+  font-size:10px;
 }
 
 .nav-item.active {
-  color: #527fda;
-  font-weight: 700;
+  background:rgba(255,255,255,.25);
+  border-color:rgba(255,255,255,.35);
+  color:white;
 }
 
-.task-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px;
-  border-radius: 15px;
-  background: rgba(255,255,255,.4);
-  margin-top: 9px;
+.nav-icon { font-size:22px; }
+
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  z-index:30;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:12px;
+  padding-bottom:calc(12px + env(safe-area-inset-bottom));
+  background:rgba(15,20,15,.48);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
 }
 
-.task-row input {
-  width: 19px;
-  height: 19px;
-  margin: 0;
+.modal-backdrop.show { display:flex; }
+
+.modal {
+  width:100%;
+  max-width:470px;
+  max-height:85vh;
+  overflow-y:auto;
+  padding:23px;
+  border-radius:25px;
+  background:rgba(250,250,247,.96);
+  color:#34372f;
+  box-shadow:0 15px 50px #0004;
 }
 
-.task-row.done span {
-  text-decoration: line-through;
-  color: var(--muted);
+.modal-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:19px;
 }
 
-.note {
-  padding: 16px;
-  border-radius: 17px;
-  background: rgba(255,255,255,.45);
-  margin-top: 12px;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+.modal h2 {
+  font-size:21px;
+  font-weight:700;
+  margin:0;
 }
 
-.empty {
-  color: var(--muted);
-  text-align: center;
-  padding: 24px 10px;
-  font-size: 14px;
+.close-btn {
+  width:34px;
+  height:34px;
+  border:0;
+  border-radius:50%;
+  background:#ecebe5;
+  color:#45473e;
+  font-size:20px;
 }
 
-@media (min-width: 700px) {
-  .app {
-    padding-top: 45px;
+.field-label {
+  display:block;
+  font-size:12px;
+  color:#77796e;
+  margin:16px 0 7px;
+}
+
+.text-field,.select-field {
+  width:100%;
+  border:1px solid #deded5;
+  border-radius:12px;
+  padding:13px;
+  background:white;
+  color:#333;
+  outline:none;
+}
+
+.text-field:focus { border-color:#92aa7a; }
+
+.color-options {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+
+.color-option {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:11px 5px;
+  border:1px solid #e4e2da;
+  border-radius:11px;
+  background:white;
+  color:#444;
+  font-size:11px;
+}
+
+.color-option.selected {
+  border:2px solid #81966d;
+  background:#f0f4e9;
+}
+
+.modal-actions {
+  display:flex;
+  gap:9px;
+  margin-top:22px;
+}
+
+.modal-actions button { flex:1; }
+
+.secondary-btn {
+  border:1px solid #e2e0d7;
+  background:#f1f0e9;
+  color:#55584e;
+  border-radius:12px;
+  padding:12px;
+}
+
+.base-choice {
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:15px;
+  margin-bottom:9px;
+  border:1px solid #e4e2da;
+  border-radius:13px;
+  background:white;
+  text-align:left;
+  color:#34372f;
+}
+
+.base-choice strong { font-size:14px; }
+.base-choice small {
+  display:block;
+  color:#999;
+  margin-top:4px;
+  font-size:11px;
+}
+
+.pick-list {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.pick-option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px;
+  border:1px solid #e5e3dc;
+  border-radius:12px;
+  background:white;
+  color:#34372f;
+}
+
+.pick-option.selected {
+  border:2px solid #81966d;
+  background:#f1f5ec;
+}
+
+.pick-option input { accent-color:#81966d; }
+
+.pick-summary {
+  font-size:12px;
+  color:#888;
+  margin-top:12px;
+}
+
+@media(max-width:600px) {
+  .week-header { align-items:flex-start; }
+  .week-title { font-size:24px; }
+  .week-controls { gap:5px; }
+  .glass-btn { min-width:36px;width:36px;height:40px; }
+  .week-picker-btn { padding:0 9px;font-size:11px; }
+  .day-card {
+    grid-template-columns:75px minmax(0,1fr) 36px;
+    gap:7px;
+    padding:12px 10px;
+    min-height:85px;
   }
-
-  .dashboard-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .tile-wide {
-    grid-column: span 3;
-  }
+  .day-name { font-size:13px; }
+  .day-date { font-size:11px; }
+  .meal-list { gap:6px; }
+  .meal-chip { font-size:11px;padding:8px; }
+  .add-meal { width:35px;height:35px;font-size:20px; }
+  .brand-name { font-size:24px; }
+  .nav-item { min-width:58px;padding:8px 9px; }
 }
 
-@media (max-width: 390px) {
-  .app {
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .nav-item {
-    padding: 5px;
-    font-size: 9px;
+@media(min-width:700px) {
+  .days { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .day-card {
+    grid-template-columns:100px minmax(0,1fr) 40px;
+    min-height:130px;
   }
 }
 </style>
@@ -369,456 +572,720 @@ textarea {
 
 <body>
 
-<div class="app">
-
-<header class="header">
-  <div>
-    <div class="greeting">Witaj w swoim świecie</div>
-    <h1>Personal Planner</h1>
-    <div class="date" id="currentDate"></div>
+<header>
+  <div class="brand">
+    <div class="brand-icon">♨</div>
+    <div>
+      <div class="brand-name">Planer Jadłospisu</div>
+      <div class="brand-sub">Nasze menu na cały tydzień</div>
+    </div>
   </div>
-  <div style="font-size:30px">☀️</div>
 </header>
 
-<!-- DASHBOARD -->
-<section id="dashboard">
-  <h2 class="section-title">Twój dzień</h2>
+<main id="app"></main>
 
-  <div class="dashboard-grid">
-
-    <button class="tile tile-wide" onclick="showPage('sport')">
-      <div class="tile-icon">🏋️</div>
-      <div class="tile-title">Sport</div>
-      <div class="tile-subtitle">Siłowe: 2 treningi / Cardio: 1 trening</div>
-    </button>
-
-  </div>
-
-  <h2 class="section-title">Dobrego dnia ✨</h2>
-  <div class="glass panel">
-    <div style="font-size:17px;font-weight:650">Małe kroki, duże rezultaty.</div>
-    <div class="description" style="margin:8px 0 0">
-      Zorganizuj swój dzień i realizuj swoje cele.
-    </div>
-  </div>
-</section>
-
-<!-- SPORT -->
-<section id="sport" class="hidden">
-  <button class="back" onclick="showPage('dashboard')">← Wróć</button>
-
-  <h2>Sport 🏋️</h2>
-  <div class="description">Twój tygodniowy plan aktywności</div>
-
-  <div class="glass panel">
-    <div style="font-weight:650">Cel tygodniowy</div>
-
-    <div class="progress-row">
-      <span>🏋️ Trening siłowy</span>
-      <strong id="strengthCount">0 / 2</strong>
-    </div>
-    <div class="progress">
-      <div class="progress-fill" id="strengthBar"></div>
-    </div>
-
-    <div class="progress-row">
-      <span>🏃 Cardio</span>
-      <strong id="cardioCount">0 / 1</strong>
-    </div>
-    <div class="progress">
-      <div class="progress-fill cardio" id="cardioBar"></div>
-    </div>
-
-    <div class="description" style="margin:17px 0 0">
-      Tydzień liczony od poniedziałku do niedzieli.
-    </div>
-  </div>
-
-  <div class="glass panel">
-    <h3 style="margin-top:0">Dodaj trening</h3>
-
-    <div class="field">
-      Rodzaj treningu
-      <select id="workoutType">
-        <option value="strength">🏋️ Trening siłowy</option>
-        <option value="running">🏃 Bieganie</option>
-        <option value="elliptical">🚴 Orbitrek</option>
-      </select>
-    </div>
-
-    <div class="field">
-      Data treningu
-      <input type="date" id="workoutDate">
-    </div>
-
-    <button class="primary" onclick="addWorkout()">+ Dodaj trening</button>
-  </div>
-
-  <div class="glass panel">
-    <h3 style="margin-top:0">Historia treningów</h3>
-    <div id="workoutHistory"></div>
-  </div>
-</section>
-
-<!-- KALENDARZ -->
-<section id="calendar" class="hidden">
-  <button class="back" onclick="showPage('dashboard')">← Wróć</button>
-  <h2>Kalendarz 📅</h2>
-  <div class="description">Twoje plany i wydarzenia.</div>
-  <div class="glass panel">
-    <p>Integracja z Google Calendar zostanie dodana w kolejnym etapie.</p>
-  </div>
-</section>
-
-<!-- ZADANIA -->
-<section id="tasks" class="hidden">
-  <button class="back" onclick="showPage('dashboard')">← Wróć</button>
-  <h2>Zadania ✓</h2>
-  <div class="description">Twoja codzienna lista rzeczy do zrobienia.</div>
-
-  <div class="glass panel">
-    <input id="taskInput" placeholder="Wpisz nowe zadanie...">
-    <button class="primary" onclick="addTask()">+ Dodaj zadanie</button>
-  </div>
-
-  <div class="glass panel">
-    <h3 style="margin-top:0">Moja lista</h3>
-    <div id="taskList"></div>
-  </div>
-</section>
-
-<!-- NOTATKI -->
-<section id="notes" class="hidden">
-  <button class="back" onclick="showPage('dashboard')">← Wróć</button>
-  <h2>Notatki 📝</h2>
-  <div class="description">Zapisuj swoje pomysły i ważne informacje.</div>
-
-  <div class="glass panel">
-    <textarea id="noteInput" placeholder="Napisz swoją notatkę..."></textarea>
-    <button class="primary" onclick="addNote()">Zapisz notatkę</button>
-  </div>
-
-  <div class="glass panel">
-    <h3 style="margin-top:0">Zapisane notatki</h3>
-    <div id="noteList"></div>
-  </div>
-</section>
-
-<!-- STATYSTYKI -->
-<section id="stats" class="hidden">
-  <button class="back" onclick="showPage('dashboard')">← Wróć</button>
-  <h2>Statystyki 📊</h2>
-  <div class="description">Twoja aktywność i postępy.</div>
-
-  <div class="glass panel">
-    <div class="progress-row">
-      <span>Wszystkie treningi</span>
-      <strong id="allWorkouts">0</strong>
-    </div>
-    <div class="progress-row">
-      <span>Treningi siłowe</span>
-      <strong id="allStrength">0</strong>
-    </div>
-    <div class="progress-row">
-      <span>Treningi cardio</span>
-      <strong id="allCardio">0</strong>
-    </div>
-  </div>
-</section>
-
-</div>
-
-<!-- DOLNA NAWIGACJA -->
-<nav class="bottom-nav">
-  <button class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
-    <span>⌂</span>Start
+<nav>
+  <button class="nav-item active" data-page="home">
+    <span class="nav-icon">⌂</span>
+    <span>Menu tygodnia</span>
   </button>
-  <button class="nav-item" data-page="calendar" onclick="showPage('calendar')">
-    <span>▦</span>Kalendarz
+  <button class="nav-item" data-page="lunch">
+    <span class="nav-icon">🍲</span>
+    <span>Obiady</span>
   </button>
-  <button class="nav-item" data-page="sport" onclick="showPage('sport')">
-    <span>🏋️</span>Sport
+  <button class="nav-item" data-page="breakfast">
+    <span class="nav-icon">🥐</span>
+    <span>Śniadania</span>
   </button>
-  <button class="nav-item" data-page="tasks" onclick="showPage('tasks')">
-    <span>✓</span>Zadania
-  </button>
-  <button class="nav-item" data-page="notes" onclick="showPage('notes')">
-    <span>✎</span>Notatki
-  </button>
-  <button class="nav-item" data-page="stats" onclick="showPage('stats')">
-    <span>◔</span>Statystyki
+  <button class="nav-item" data-page="dinner">
+    <span class="nav-icon">🌙</span>
+    <span>Kolacje</span>
   </button>
 </nav>
 
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal"></div>
+</div>
+
 <script>
-/* DATA I USTAWIENIA */
+/* ==================================
+   KONFIGURACJA APLIKACJI
+================================== */
 
-const today = new Date();
+const COLORS = {
+  red:    {name:"Czerwony",hex:"#f3d4cf"},
+  green:  {name:"Zielony",hex:"#dce9d5"},
+  yellow: {name:"Żółty",hex:"#f5e8b9"},
+  blue:   {name:"Niebieski",hex:"#d5e5f1"},
+  purple: {name:"Fioletowy",hex:"#e6d9ef"},
+  orange: {name:"Pomarańczowy",hex:"#f5dfc7"}
+};
 
-const monthlyBackgrounds = [
-  "https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=1800&q=85",
-  "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1800&q=85",
-  "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=1800&q=85",
-  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1800&q=85",
-  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=85",
-  "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1800&q=85",
-  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1800&q=85",
-  "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=1800&q=85",
-  "https://images.unsplash.com/photo-1507371341162-763b5e419408?w=1800&q=85",
-  "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800&q=85",
-  "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1800&q=85",
-  "https://images.unsplash.com/photo-1500534623283-312aade485b7?w=1800&q=85"
+const BASES = {
+  lunch:"Obiady",
+  breakfast:"Śniadania",
+  dinner:"Kolacje"
+};
+
+const DAYS = [
+  "Sobota",
+  "Niedziela",
+  "Poniedziałek",
+  "Wtorek",
+  "Środa",
+  "Czwartek",
+  "Piątek"
 ];
 
-const month = today.getMonth();
+const STORAGE_KEY = "nasze-menu-v2";
 
-document.body.style.backgroundImage =
-  `linear-gradient(rgba(235,242,255,.48),rgba(235,235,255,.48)),url("${monthlyBackgrounds[month]}")`;
+let data = loadData();
+let page = "home";
+let selectedWeek = null;
+let modalState = {};
 
-function localDate(d) {
-  const year = d.getFullYear();
-  const m = String(d.getMonth()+1).padStart(2,"0");
-  const day = String(d.getDate()).padStart(2,"0");
-  return `${year}-${m}-${day}`;
+/* ==================================
+   ZAPISYWANIE DANYCH
+================================== */
+
+function loadData() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if(saved && saved.bases && saved.weeks) return saved;
+  } catch(e) {}
+
+  return {
+    bases:{
+      lunch:[],
+      breakfast:[],
+      dinner:[]
+    },
+    weeks:{}
+  };
 }
 
-document.getElementById("currentDate").textContent =
-  today.toLocaleDateString("pl-PL", {
-    weekday:"long",
-    day:"numeric",
-    month:"long",
-    year:"numeric"
-  });
-
-document.getElementById("workoutDate").value = localDate(today);
-
-let workouts = JSON.parse(localStorage.getItem("personalPlannerWorkouts") || "[]");
-let tasks = JSON.parse(localStorage.getItem("personalPlannerTasks") || "[]");
-let notes = JSON.parse(localStorage.getItem("personalPlannerNotes") || "[]");
-
-/* NAWIGACJA */
-
-function showPage(page) {
-  document.querySelectorAll(".app > section").forEach(section => {
-    section.classList.add("hidden");
-  });
-
-  document.getElementById(page).classList.remove("hidden");
-
-  document.querySelectorAll(".nav-item").forEach(item => {
-    item.classList.toggle("active", item.dataset.page === page);
-  });
-
-  refreshAll();
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* SPORT */
-
-function getMonday(dateString) {
-  const d = new Date(dateString + "T12:00:00");
-  const day = d.getDay();
-  d.setDate(d.getDate() - ((day + 6) % 7));
-  return localDate(d);
-}
-
-function getWeekWorkouts() {
-  const currentMonday = getMonday(localDate(today));
-
-  return workouts.filter(w => getMonday(w.date) === currentMonday);
-}
-
-function addWorkout() {
-  const type = document.getElementById("workoutType").value;
-  const date = document.getElementById("workoutDate").value;
-
-  if (!date) {
-    alert("Wybierz datę treningu.");
-    return;
-  }
-
-  workouts.push({
-    id: Date.now(),
-    type,
-    date
-  });
-
-  saveWorkouts();
-  refreshAll();
-}
-
-function saveWorkouts() {
-  localStorage.setItem("personalPlannerWorkouts", JSON.stringify(workouts));
-}
-
-function deleteWorkout(id) {
-  workouts = workouts.filter(w => w.id !== id);
-  saveWorkouts();
-  refreshAll();
-}
-
-function workoutName(type) {
-  if (type === "strength") return "🏋️ Trening siłowy";
-  if (type === "running") return "🏃 Bieganie";
-  return "🚴 Orbitrek";
-}
-
-function renderWorkouts() {
-  const history = document.getElementById("workoutHistory");
-
-  if (!workouts.length) {
-    history.innerHTML = '<div class="empty">Nie masz jeszcze zapisanych treningów.</div>';
-  } else {
-    history.innerHTML = [...workouts]
-      .sort((a,b) => b.date.localeCompare(a.date))
-      .map(w => `
-        <div class="workout">
-          <div>
-            <strong>${workoutName(w.type)}</strong>
-            <small>${new Date(w.date+"T12:00:00").toLocaleDateString("pl-PL")}</small>
-          </div>
-          <button class="delete" onclick="deleteWorkout(${w.id})">Usuń</button>
-        </div>
-      `).join("");
-  }
-
-  const week = getWeekWorkouts();
-  const strength = week.filter(w => w.type === "strength").length;
-  const cardio = week.filter(w => w.type === "running" || w.type === "elliptical").length;
-
-  document.getElementById("strengthCount").textContent = `${strength} / 2`;
-  document.getElementById("cardioCount").textContent = `${cardio} / 1`;
-
-  document.getElementById("strengthBar").style.width = Math.min(strength/2*100,100) + "%";
-  document.getElementById("cardioBar").style.width = Math.min(cardio*100,100) + "%";
-
-  document.getElementById("allWorkouts").textContent = workouts.length;
-  document.getElementById("allStrength").textContent =
-    workouts.filter(w => w.type === "strength").length;
-  document.getElementById("allCardio").textContent =
-    workouts.filter(w => w.type !== "strength").length;
-}
-
-/* ZADANIA */
-
-function addTask() {
-  const input = document.getElementById("taskInput");
-  const value = input.value.trim();
-
-  if (!value) return;
-
-  tasks.push({
-    id:Date.now(),
-    text:value,
-    done:false
-  });
-
-  input.value = "";
-  saveTasks();
-  renderTasks();
-}
-
-function saveTasks() {
-  localStorage.setItem("personalPlannerTasks",JSON.stringify(tasks));
-}
-
-function toggleTask(id) {
-  tasks = tasks.map(t => t.id === id ? {...t,done:!t.done} : t);
-  saveTasks();
-  renderTasks();
-}
-
-function deleteTask(id) {
-  tasks = tasks.filter(t => t.id !== id);
-  saveTasks();
-  renderTasks();
-}
-
-function renderTasks() {
-  const list = document.getElementById("taskList");
-
-  if (!tasks.length) {
-    list.innerHTML = '<div class="empty">Brak zadań. Dodaj pierwsze!</div>';
-    return;
-  }
-
-  list.innerHTML = tasks.map(t => `
-    <div class="task-row ${t.done ? "done" : ""}">
-      <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask(${t.id})">
-      <span style="flex:1">${escapeHTML(t.text)}</span>
-      <button class="delete" onclick="deleteTask(${t.id})">Usuń</button>
-    </div>
-  `).join("");
-}
-
-/* NOTATKI */
-
-function addNote() {
-  const input = document.getElementById("noteInput");
-  const value = input.value.trim();
-
-  if (!value) return;
-
-  notes.unshift({
-    id:Date.now(),
-    text:value,
-    date:localDate(today)
-  });
-
-  input.value = "";
-  saveNotes();
-  renderNotes();
-}
-
-function saveNotes() {
-  localStorage.setItem("personalPlannerNotes",JSON.stringify(notes));
-}
-
-function deleteNote(id) {
-  notes = notes.filter(n => n.id !== id);
-  saveNotes();
-  renderNotes();
-}
-
-function renderNotes() {
-  const list = document.getElementById("noteList");
-
-  if (!notes.length) {
-    list.innerHTML = '<div class="empty">Nie masz jeszcze żadnych notatek.</div>';
-    return;
-  }
-
-  list.innerHTML = notes.map(n => `
-    <div class="note">
-      <div>${escapeHTML(n.text)}</div>
-      <small style="color:#65728b;display:block;margin-top:12px">
-        ${new Date(n.date+"T12:00:00").toLocaleDateString("pl-PL")}
-      </small>
-      <button class="delete" style="margin-top:10px" onclick="deleteNote(${n.id})">Usuń</button>
-    </div>
-  `).join("");
+function saveData() {
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
 
 function escapeHTML(value) {
-  return String(value).replace(/[&<>"']/g, char => ({
+  return String(value).replace(/[&<>"']/g,c=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
     '"':"&quot;",
-    "'":"&#039;"
-  })[char]);
+    "'":"&#39;"
+  }[c]));
 }
 
-/* ODŚWIEŻANIE */
+/* ==================================
+   DATY I TYGODNIE
+================================== */
 
-function refreshAll() {
-  renderWorkouts();
-  renderTasks();
-  renderNotes();
+function pad(n) {
+  return String(n).padStart(2,"0");
 }
 
-refreshAll();
+function dateKey(d) {
+  return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+}
+
+function parseDate(s) {
+  const [y,m,d]=s.split("-").map(Number);
+  return new Date(y,m-1,d,12);
+}
+
+function addDays(d,n) {
+  const x=new Date(d);
+  x.setDate(x.getDate()+n);
+  return x;
+}
+
+function getAutomaticWeek() {
+  const now=new Date();
+  const day=now.getDay();
+
+  // Sobota jest początkiem tygodnia.
+  const back=(day-6+7)%7;
+  let start=addDays(now,-back);
+
+  // W piątek o 13:00 przechodzimy na kolejny tydzień.
+  if(day===5 && now.getHours()>=13) {
+    start=addDays(start,7);
+  }
+
+  return start;
+}
+
+function getWeek() {
+  return selectedWeek ? new Date(selectedWeek) : getAutomaticWeek();
+}
+
+function weekKey(start) {
+  return dateKey(start);
+}
+
+function getWeekMeals(start) {
+  const key=weekKey(start);
+
+  if(!data.weeks[key]) {
+    data.weeks[key]={};
+  }
+
+  return data.weeks[key];
+}
+
+function formatDate(d) {
+  return pad(d.getDate())+"."+pad(d.getMonth()+1);
+}
+
+function formatMonth(d) {
+  return d.toLocaleDateString("pl-PL",{month:"short"});
+}
+
+function formatWeekNumber(date) {
+  const d=new Date(Date.UTC(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  ));
+  const day=d.getUTCDay()||7;
+  d.setUTCDate(d.getUTCDate()+4-day);
+
+  const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+  return Math.ceil((((d-yearStart)/86400000)+1)/7);
+}
+
+/* ==================================
+   RENDEROWANIE
+================================== */
+
+function render() {
+  document.querySelectorAll(".nav-item").forEach(btn=>{
+    btn.classList.toggle("active",btn.dataset.page===page);
+  });
+
+  if(page==="home") {
+    renderHome();
+  } else {
+    renderDatabase(page);
+  }
+}
+
+function renderHome() {
+  const app=document.getElementById("app");
+  const start=getWeek();
+  const end=addDays(start,6);
+  const meals=getWeekMeals(start);
+  const today=new Date();
+  const isCurrent=weekKey(start)===weekKey(getAutomaticWeek());
+
+  let html=`
+    <div class="week-header">
+      <div>
+        <div class="week-title">Twój tydzień</div>
+        <div class="week-sub">
+          ${formatDate(start)} – ${formatDate(end)}
+          ${end.getFullYear()} · Tydzień ${formatWeekNumber(start)}
+        </div>
+        <button class="current-btn" onclick="goCurrentWeek()">
+          ↗ Aktualny tydzień
+        </button>
+      </div>
+
+      <div class="week-controls">
+        <button class="glass-btn" onclick="moveWeek(-1)">‹</button>
+        <button class="week-picker-btn" onclick="openWeekPicker()">
+          ▦ Wybierz tydzień
+        </button>
+        <button class="glass-btn" onclick="moveWeek(1)">›</button>
+      </div>
+    </div>
+
+    <div class="days">`;
+
+  DAYS.forEach((name,i)=>{
+    const date=addDays(start,i);
+    const key=dateKey(date);
+    const entries=meals[key]||[];
+    const isToday=dateKey(today)===key;
+
+    html+=`
+      <section class="day-card glass ${isToday?"today":""}">
+        <div class="day-info">
+          <div class="day-name">${name}</div>
+          <div class="day-date">${formatDate(date)} ${formatMonth(date)}</div>
+          ${isToday?'<span class="today-label">Dzisiaj</span>':""}
+        </div>
+
+        <div class="meal-list">`;
+
+    if(entries.length) {
+      entries.forEach((entry,index)=>{
+        const dish=findDish(entry.base,entry.id);
+        if(!dish) return;
+
+        const color=COLORS[dish.color]?.hex||"#eee";
+
+        html+=`
+          <div class="meal-chip" style="background:${color}dd">
+            <span>${escapeHTML(dish.name)}</span>
+            <button title="Usuń z jadłospisu"
+              onclick="removeMeal('${key}',${index})">×</button>
+          </div>`;
+      });
+    } else {
+      html+='<div class="empty-day">Dodaj posiłek do tego dnia</div>';
+    }
+
+    html+=`
+        </div>
+
+        <button class="add-meal"
+          onclick="openAddMeal('${key}')"
+          aria-label="Dodaj posiłek">+</button>
+      </section>`;
+  });
+
+  html+="</div>";
+  app.innerHTML=html;
+}
+
+/* ==================================
+   NAWIGACJA TYGODNI
+================================== */
+
+function moveWeek(amount) {
+  selectedWeek=addDays(getWeek(),amount*7);
+  render();
+}
+
+function goCurrentWeek() {
+  selectedWeek=null;
+  render();
+}
+
+function openWeekPicker() {
+  const current=getWeek();
+
+  openModal(`
+    <div class="modal-top">
+      <h2>Wybierz tydzień</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+
+    <label class="field-label">Wybierz dowolny dzień z tygodnia</label>
+    <input class="text-field" type="date"
+      id="weekDate" value="${dateKey(current)}">
+
+    <div class="modal-actions">
+      <button class="secondary-btn" onclick="closeModal()">Anuluj</button>
+      <button class="primary-btn" onclick="selectPickedWeek()">
+        Pokaż tydzień
+      </button>
+    </div>
+  `);
+}
+
+function selectPickedWeek() {
+  const value=document.getElementById("weekDate").value;
+  if(!value) return;
+
+  const date=parseDate(value);
+  const back=(date.getDay()-6+7)%7;
+
+  selectedWeek=addDays(date,-back);
+
+  closeModal();
+  render();
+}
+
+/* ==================================
+   BAZY POSIŁKÓW
+================================== */
+
+function findDish(base,id) {
+  return data.bases[base]?.find(d=>d.id===id);
+}
+
+function renderDatabase(base) {
+  const app=document.getElementById("app");
+  const dishes=data.bases[base];
+
+  let html=`
+    <div class="page-heading">Baza ${BASES[base].toLowerCase()}</div>
+
+    <div class="page-description">
+      Twoja kolekcja dań. Dodawaj nowe propozycje,
+      wybieraj kolory i zarządzaj swoją bazą.
+    </div>
+
+    <button class="primary-btn" onclick="openDishForm('${base}')">
+      ＋ Dodaj nowe danie
+    </button>
+
+    <div class="database-list">`;
+
+  if(!dishes.length) {
+    html+=`
+      <div class="empty-database glass">
+        🍽️<br><br>
+        Twoja baza jest jeszcze pusta.<br>
+        Dodaj pierwsze danie!
+      </div>`;
+  } else {
+    dishes.forEach(dish=>{
+      const c=COLORS[dish.color];
+
+      html+=`
+        <div class="database-item glass">
+          <div class="dish-info">
+            <span class="color-dot"
+              style="background:${c.hex}"></span>
+
+            <div>
+              <div class="dish-name">${escapeHTML(dish.name)}</div>
+              <div class="dish-color-name">${c.name}</div>
+            </div>
+          </div>
+
+          <div class="item-actions">
+            <button onclick="openDishForm('${base}','${dish.id}')">
+              Edytuj
+            </button>
+            <button onclick="deleteDish('${base}','${dish.id}')">
+              Usuń
+            </button>
+          </div>
+        </div>`;
+    });
+  }
+
+  html+="</div>";
+  app.innerHTML=html;
+}
+
+/* ==================================
+   OKNA MODALNE
+================================== */
+
+function openModal(content) {
+  document.getElementById("modal").innerHTML=content;
+  document.getElementById("modalBackdrop").classList.add("show");
+}
+
+function closeModal() {
+  document.getElementById("modalBackdrop").classList.remove("show");
+  modalState={};
+}
+
+document.getElementById("modalBackdrop").addEventListener("click",e=>{
+  if(e.target.id==="modalBackdrop") closeModal();
+});
+
+/* ==================================
+   DODAWANIE I EDYCJA DANIA
+================================== */
+
+function openDishForm(base,id=null) {
+  const existing=id?findDish(base,id):null;
+  const color=existing?.color||"green";
+
+  modalState={base,id,color};
+
+  let html=`
+    <div class="modal-top">
+      <h2>${existing?"Edytuj danie":"Nowe danie"}</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+
+    <label class="field-label">Nazwa dania</label>
+    <input class="text-field" id="dishName"
+      placeholder="Np. Spaghetti bolognese"
+      value="${escapeHTML(existing?.name||"")}"
+      maxlength="100">
+
+    <label class="field-label">Wybierz kolor</label>
+    <div class="color-options">`;
+
+  Object.entries(COLORS).forEach(([key,c])=>{
+    html+=`
+      <button type="button"
+        class="color-option ${color===key?"selected":""}"
+        data-color="${key}"
+        onclick="selectColor('${key}')">
+        <span class="color-dot" style="background:${c.hex}"></span>
+        ${c.name}
+      </button>`;
+  });
+
+  html+=`
+    </div>
+
+    <div class="modal-actions">
+      <button class="secondary-btn" onclick="closeModal()">Anuluj</button>
+      <button class="primary-btn" onclick="saveDish()">Zapisz danie</button>
+    </div>`;
+
+  openModal(html);
+}
+
+function selectColor(color) {
+  modalState.color=color;
+
+  document.querySelectorAll(".color-option").forEach(btn=>{
+    btn.classList.toggle("selected",btn.dataset.color===color);
+  });
+}
+
+function saveDish() {
+  const name=document.getElementById("dishName").value.trim();
+
+  if(!name) {
+    alert("Wpisz nazwę dania.");
+    return;
+  }
+
+  const {base,id,color}=modalState;
+
+  if(id) {
+    const dish=findDish(base,id);
+    if(!dish) return;
+
+    dish.name=name;
+    dish.color=color;
+  } else {
+    data.bases[base].push({
+      id:crypto.randomUUID(),
+      name,
+      color
+    });
+  }
+
+  saveData();
+  closeModal();
+  render();
+}
+
+function deleteDish(base,id) {
+  const dish=findDish(base,id);
+  if(!dish) return;
+
+  if(!confirm(
+    `Czy usunąć "${dish.name}" z bazy i wszystkich jadłospisów?`
+  )) return;
+
+  data.bases[base]=data.bases[base].filter(d=>d.id!==id);
+
+  Object.values(data.weeks).forEach(week=>{
+    Object.keys(week).forEach(day=>{
+      week[day]=(week[day]||[]).filter(
+        e=>!(e.base===base&&e.id===id)
+      );
+    });
+  });
+
+  saveData();
+  render();
+}
+
+/* ==================================
+   DODAWANIE POSIŁKÓW DO TYGODNIA
+================================== */
+
+function openAddMeal(dayKey) {
+  modalState={dayKey,base:null,selected:[]};
+
+  let html=`
+    <div class="modal-top">
+      <h2>Dodaj posiłek</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+
+    <p style="font-size:13px;color:#888;margin-bottom:17px">
+      Wybierz bazę, z której chcesz dodać danie.
+    </p>`;
+
+  Object.entries(BASES).forEach(([key,name])=>{
+    html+=`
+      <button class="base-choice" onclick="chooseBase('${key}')">
+        <span>
+          <strong>${name}</strong>
+          <small>${data.bases[key].length} dań w bazie</small>
+        </span>
+        <span>›</span>
+      </button>`;
+  });
+
+  openModal(html);
+}
+
+function chooseBase(base) {
+  modalState.base=base;
+  modalState.selected=[];
+
+  const dishes=data.bases[base];
+
+  let html=`
+    <div class="modal-top">
+      <h2>${BASES[base]}</h2>
+      <button class="close-btn" onclick="closeModal()">×</button>
+    </div>
+
+    <p style="font-size:12px;color:#888">
+      Zaznacz jedno lub kilka dań.
+    </p>
+
+    <div class="pick-list">`;
+
+  if(!dishes.length) {
+    html+=`
+      <div style="padding:20px;text-align:center;color:#888;font-size:13px">
+        Brak dań w tej bazie.<br>
+        Dodaj je najpierw w odpowiedniej zakładce.
+      </div>`;
+  } else {
+    dishes.forEach(d=>{
+      html+=`
+        <label class="pick-option" id="pick-${d.id}">
+          <input type="checkbox" value="${d.id}"
+            onchange="toggleDish('${d.id}',this.checked)">
+
+          <span class="color-dot"
+            style="background:${COLORS[d.color].hex}"></span>
+
+          <span style="font-size:13px">
+            ${escapeHTML(d.name)}
+          </span>
+        </label>`;
+    });
+  }
+
+  html+=`
+    </div>
+
+    <div class="pick-summary" id="pickSummary">
+      Wybrano: 0
+    </div>
+
+    <div class="modal-actions">
+      <button class="secondary-btn"
+        onclick="openAddMeal('${modalState.dayKey}')">
+        Wróć
+      </button>
+
+      <button class="primary-btn"
+        onclick="confirmMeals()"
+        ${dishes.length?"":"disabled"}>
+        Dodaj wybrane
+      </button>
+    </div>`;
+
+  openModal(html);
+}
+
+function toggleDish(id,checked) {
+  if(checked) {
+    if(!modalState.selected.includes(id)) {
+      modalState.selected.push(id);
+    }
+
+    document.getElementById("pick-"+id).classList.add("selected");
+  } else {
+    modalState.selected=modalState.selected.filter(x=>x!==id);
+
+    document.getElementById("pick-"+id).classList.remove("selected");
+  }
+
+  document.getElementById("pickSummary").textContent=
+    "Wybrano: "+modalState.selected.length;
+}
+
+function confirmMeals() {
+  if(!modalState.selected.length) {
+    alert("Zaznacz przynajmniej jedno danie.");
+    return;
+  }
+
+  const {dayKey,base,selected}=modalState;
+  const week=getWeekMeals(getWeek());
+
+  if(!week[dayKey]) week[dayKey]=[];
+
+  selected.forEach(id=>{
+    const alreadyAdded=week[dayKey].some(
+      e=>e.id===id&&e.base===base
+    );
+
+    if(!alreadyAdded) {
+      week[dayKey].push({base,id});
+    }
+  });
+
+  saveData();
+  closeModal();
+  render();
+}
+
+function removeMeal(dayKey,index) {
+  const week=getWeekMeals(getWeek());
+
+  if(!week[dayKey]) return;
+
+  week[dayKey].splice(index,1);
+
+  saveData();
+  render();
+}
+
+/* ==================================
+   AUTOMATYCZNA ZMIANA TYGODNIA
+================================== */
+
+// Automatyczny tydzień jest obliczany z aktualnej daty.
+// Po piątku 13:00 pokazujemy następny tydzień.
+// Ręcznie wybrany tydzień pozostaje wybrany.
+
+let lastAutomaticWeek=weekKey(getAutomaticWeek());
+
+function checkAutomaticWeek() {
+  const current=weekKey(getAutomaticWeek());
+
+  if(current!==lastAutomaticWeek) {
+    lastAutomaticWeek=current;
+
+    if(selectedWeek===null && page==="home") {
+      renderHome();
+    }
+  }
+}
+
+setInterval(checkAutomaticWeek,30000);
+
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden) {
+    checkAutomaticWeek();
+    render();
+  }
+});
+
+/* ==================================
+   NAWIGACJA DOLNA
+================================== */
+
+document.querySelectorAll(".nav-item").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    page=btn.dataset.page;
+    render();
+  });
+});
+
+/* ==================================
+   START APLIKACJI
+================================== */
+
+render();
+
 </script>
-
 </body>
 </html>
